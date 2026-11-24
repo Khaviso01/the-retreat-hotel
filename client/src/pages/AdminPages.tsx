@@ -23,20 +23,18 @@ import {
   Empty,
 } from '../components/shared/Shared';
 
-import {
-  StatsCards,
-  AdminSearch,
-  RoomsTable,
-  RoomForm,
-  BookingsTable,
-  BranchManager,
-  BranchForm,
-  UsersTable,
-  NotificationComposer,
-  RevenueChart,
-  AdminFeedback,
-  SettingsPanel,
-} from '../components/admin/AdminComponents';
+import { StatsCards } from '../components/admin/Dashboard';
+import { AdminSearch } from '../components/admin/Heading';
+import { RoomsTable } from '../components/admin/AdminRooms';
+import { RoomForm } from '../components/admin/RoomForm';
+import { BookingsTable } from '../components/admin/AdminBookings';
+import { BranchManager } from '../components/admin/AdminBranches';
+import { BranchForm } from '../components/admin/BranchForm';
+import { UsersTable } from '../components/admin/AdminUsers';
+import { NotificationComposer } from '../components/admin/AdminNotifications';
+import { RevenueChart } from '../components/admin/Reports';
+import { AdminFeedback } from '../components/admin/AdminReviews';
+import { SettingsPanel } from '../components/admin/Settings';
 
 // Admin layout is protected by both client routing and server role checks.
 export function AdminLayout({

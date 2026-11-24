@@ -8,7 +8,6 @@ import {
 } from '../lib/api';
 import { useApp } from '../context/AppContext';
 import {
-  GuestNav,
   BottomNav,
   PageTitle,
   Empty,
@@ -16,21 +15,21 @@ import {
   Stars,
   Status,
 } from '../components/shared/Shared';
+import { GuestNav } from '../components/guest/GuestNavbar';
+import { GuestFooter } from '../components/guest/GuestFooter';
+import { Hero } from '../components/guest/Hero';
+import { HotelSearch } from '../components/guest/HotelSearch';
+import { HotelCard } from '../components/guest/HotelCard';
+import { FavouriteButton } from '../components/guest/FavouriteButton';
+import { RoomCard } from '../components/guest/RoomCard';
+import { HotelGallery } from '../components/guest/HotelGallery';
 import { HotelFacilities } from '../components/guest/HotelFacilities';
 import { HotelPolicies } from '../components/guest/HotelPolicies';
-import {
-  SearchWidget,
-  BranchCard,
-  FavouriteButton,
-  RoomCard,
-  HotelGallery,
-  BookingSummary,
-  PaymentMethods,
-  BookingCard,
-  NotificationCard,
-  ProfileLinks,
-  ShareHotel,
-} from '../components/guest/GuestComponents';
+import { ShareHotel } from '../components/guest/ShareHotel';
+import { BookingForm } from '../components/guest/BookingForm';
+import { BookingSummary } from '../components/guest/BookingSummary';
+import { BookingCard } from '../components/guest/BookingCard';
+import { NotificationCard } from '../components/guest/NotificationCard';
 import { GuestProfileDashboard } from '../components/guest/GuestProfileDashboard';
 import '../styles.css';
 
@@ -67,9 +66,7 @@ function Wrap({ children }: { children: React.ReactNode }) {
       <GuestNav />
       {children}
       <BottomNav />
-      <footer className="footer">
-        The Retreat Hotels & SUITES • South Africa • © 2026
-      </footer>
+      <GuestFooter />
     </div>
   );
 }
@@ -87,16 +84,10 @@ export function Home() {
   // Render the home page with a hero section, search widget, branch listings, promotional content, and guest reviews.
   return (
     <Wrap>
-      <section className="hero">
-        <div className="hero-shade">
-          <span className="eyebrow">THE RETREAT HOTELS & SUITES</span>
-          <h1>Find your perfect stay.</h1>
-          <p>Relax. Explore. Belong. Discover exceptional stays across South Africa.</p>
-        </div>
-      </section>
+      <Hero />
       <div className="container home-search">
         <h2>Where would you like to stay?</h2>
-        {branches && <SearchWidget branches={branches} />}
+        {branches && <HotelSearch branches={branches} />}
       </div>
       <section className="container section">
         <div className="section-heading">
@@ -108,7 +99,7 @@ export function Home() {
         </div>
         <div className="branch-grid">
           {branches?.map((b) => (
-            <BranchCard key={b.id} branch={b} />
+            <HotelCard key={b.id} branch={b} />
           ))}
         </div>
       </section>
@@ -322,7 +313,7 @@ export function Branches() {
 
             <div className="branch-grid">
               {branches?.map(branch => (
-                <BranchCard key={branch.id} branch={branch} />
+                <HotelCard key={branch.id} branch={branch} />
               ))}
             </div>
 
@@ -511,62 +502,17 @@ export function Checkout() {
           <Loading />
         ) : (
           <form className="checkout-grid" onSubmit={submit}>
-            <div className="panel">
-              <h2>Guest & Stay Details</h2>
-
-              <div className="form-grid">
-                <label>
-                  Check-in
-                  <input
-                    type="date"
-                    required
-                    min={new Date().toISOString().slice(0, 10)}
-                    value={checkIn}
-                    disabled={busy || !!pendingBookingId}
-                    onChange={(e) => setCheckIn(e.target.value)}
-                  />
-                </label>
-
-                <label>
-                  Check-out
-                  <input
-                    type="date"
-                    required
-                    min={checkIn || new Date().toISOString().slice(0, 10)}
-                    value={checkOut}
-                    disabled={busy || !!pendingBookingId}
-                    onChange={(e) => setCheckOut(e.target.value)}
-                  />
-                </label>
-
-                <label>
-                  Guests
-                  <input
-                    type="number"
-                    min="1"
-                    max={room.capacity}
-                    required
-                    value={guests}
-                    disabled={busy || !!pendingBookingId}
-                    onChange={(e) => setGuests(Number(e.target.value))}
-                  />
-                </label>
-              </div>
-
-              <button
-                type="submit"
-                className="btn wide"
-                disabled={busy}
-              >
-                {busy ? 'Redirecting to Paystack...' : 'Proceed to Secure Payment'}
-              </button>
-
-              <p className="muted">
-                You will be redirected to Paystack to complete your
-                payment securely. Your booking will be confirmed
-                after successful payment verification.
-              </p>
-            </div>
+            <BookingForm
+              room={room}
+              checkIn={checkIn}
+              checkOut={checkOut}
+              guests={guests}
+              busy={busy}
+              locked={!!pendingBookingId}
+              onCheckInChange={setCheckIn}
+              onCheckOutChange={setCheckOut}
+              onGuestsChange={setGuests}
+            />
 
             <BookingSummary
               room={room}
@@ -771,7 +717,7 @@ export function Favourites() {
         ) : (
           <div className="branch-grid">
             {data?.map((b) => (
-              <BranchCard key={b.id} branch={b} />
+              <HotelCard key={b.id} branch={b} />
             ))}
           </div>
         )}
