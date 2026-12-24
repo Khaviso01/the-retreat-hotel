@@ -224,6 +224,7 @@ export function AdminBookings() {
     useAdminData<Booking[]>('/bookings');
 
   const { data: rooms } = useAdminData<Room[]>('/rooms');
+  const { data: users } = useAdminData<User[]>('/admin/users');
   const { confirm, toast } = useApp();
 
   // Confirm and submit a booking status update.
@@ -273,6 +274,8 @@ export function AdminBookings() {
           <BookingsTable
             bookings={bookings}
             rooms={rooms}
+            users={users ?? []}
+            usersLoaded={!!users}
             onStatus={update}
           />
         ) : (

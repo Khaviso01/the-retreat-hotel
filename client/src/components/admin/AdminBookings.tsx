@@ -1,25 +1,32 @@
 import {
   CheckCircle,
 } from 'lucide-react';
-import { money, type Room, type Booking } from '../../lib/api';
+import { money, type Room, type Booking, type User } from '../../lib/api';
 import { Status } from '../shared/Shared';
 
 // Present guest reservations with booking details and status management controls.
 export function BookingsTable({
   bookings,
   rooms,
+  users,
+  usersLoaded,
   onStatus,
 }: {
   bookings: Booking[];
   rooms: Room[];
+  users: User[];
+  usersLoaded: boolean;
   onStatus: (b: Booking, status: Booking['status']) => void;
 }) {
+  // Match reservations to the customer account using its stored ID.
+  const customerNames = new Map(users.map(user => [user.id, user.name]));
   return (
-    <div className="table-wrap">
+    <div className="table-wrap manage-bookings-table">
       <table>
         <thead>
           <tr>
             <th>Reference</th>
+            <th>Customer</th>
             <th>Room</th>
             <th>Check-in</th>
             <th>Check-out</th>
@@ -33,6 +40,7 @@ export function BookingsTable({
           {bookings.map((b) => (
             <tr key={b.id}>
               <td>{b.id}</td>
+              <td className="booking-customer">{customerNames.get(b.userId) || (usersLoaded ? 'Unknown customer' : 'Name unavailable')}</td>
               <td>
                 {rooms.find((r) => r.id === b.roomId)?.name || 'Room removed'}
               </td>

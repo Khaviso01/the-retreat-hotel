@@ -755,3 +755,9 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .revenue-column.is-active .revenue-track span { background: #b58a28; }
 .revenue-column small { font-size: 10px; white-space: nowrap; }
 .revenue-column:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+
+/* Keep customer names readable and booking actions compact. */
+.admin-main .manage-bookings-table td, .admin-main .manage-bookings-table th { padding: 9px 8px; }
+.admin-main .manage-bookings-table .booking-customer { font-weight: 600; min-width: 110px; white-space: normal; }
+.admin-main .manage-bookings-table .table-actions { gap: 4px; flex-wrap: wrap; }
+.admin-main .manage-bookings-table .table-action { padding: 4px; font-size: 11px; }
