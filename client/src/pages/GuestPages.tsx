@@ -58,13 +58,13 @@ function useData<T>(url: string) {
   return { data, error, reload: () => api<T>(url).then(setData) };
 }
 
-// Wrap component provides a consistent layout for guest pages, including navigation and footer.
-function Wrap({ children }: { children: React.ReactNode }) {
+// Show the footer only on the public landing and branches pages.
+function Wrap({ children, showFooter = false }: { children: React.ReactNode; showFooter?: boolean }) {
   return (
     <div className="guest-app">
       <GuestNav />
       {children}
-      <GuestFooter />
+      {showFooter && <GuestFooter />}
     </div>
   );
 }
@@ -81,7 +81,7 @@ export function Home() {
 
   // Render the home page with a hero section, search widget, branch listings, promotional content, and guest reviews.
   return (
-    <Wrap>
+    <Wrap showFooter>
       <Hero />
       <div className="container home-search">
         <h2>Where would you like to stay?</h2>
@@ -254,7 +254,7 @@ export function Branches() {
   }, [searchQuery, hasRoomFilters, city, branchId]);
 
   return (
-    <Wrap>
+    <Wrap showFooter>
       <main className="container section">
         <PageTitle
           title={hasRoomFilters ? 'Available Rooms' : 'Explore Our Hotels'}
@@ -339,7 +339,7 @@ export function HotelDetails() {
         <Loading />
       ) : (
         <>
-          <div className="container section">
+          <div className="container section branch-detail-page">
             <Link className="back" to="/branches">
               <ArrowLeft size={17} /> Back to Hotels
             </Link>
@@ -385,13 +385,6 @@ export function HotelDetails() {
                   </div>
                 </div>
               </div>
-              <aside className="details-aside">
-                <h3>Choose your room</h3>
-                <p>Flexible room options for your next stay.</p>
-                <a href="#rooms" className="btn">
-                  View Available Rooms
-                </a>
-              </aside>
             </div>
             <div id="rooms" className="section">
               <h2>Select a Room</h2>
@@ -870,11 +863,10 @@ export function Login() {
 
   return (
     <Wrap>
-      <main className="auth-page">
+      <main className="auth-page guest-sign-in">
         <form className="auth-card" onSubmit={submit}>
-          <h1>The Retreat</h1>
-          <small>HOTELS & SUITES</small>
-          <h2>{signup ? 'Create Account' : 'Welcome Back'}</h2>
+          <h1>{signup ? 'Create Account' : 'Welcome Back'}</h1>
+          <p className="guest-sign-in-intro">{signup ? 'Make your next stay a little more personal.' : 'Sign in to manage your stays.'}</p>
           <div className="auth-tabs">
             <button
               type="button"

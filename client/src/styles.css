@@ -889,8 +889,7 @@ p {
 
 .hotel-content {
   display: grid;
-  grid-template-columns: 1fr 310px;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr);
   padding: 35px 0;
 }
 

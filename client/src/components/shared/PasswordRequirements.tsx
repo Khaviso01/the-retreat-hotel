@@ -1,5 +1,5 @@
 
-import { Check, X } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { getPasswordStrength, passwordRules } from '../../lib/password';
 
 type PasswordRequirementsProps = {
@@ -21,27 +21,17 @@ export function PasswordRequirements({
         <strong>{password ? strengthLabel : 'Not entered'}</strong>
       </div>
 
-      <div className="password-strength-bars" aria-hidden="true">
-        {passwordRules.map((rule, index) => (
-          <span
-            key={rule.label}
-            className={index < strength ? 'filled' : ''}
-          />
-        ))}
-      </div>
-
-      <ul>
-        {passwordRules.map((rule) => {
-          const passed = rule.test(password);
-
-          return (
-            <li key={rule.label} className={passed ? 'passed' : ''}>
-              {passed ? <Check size={15} /> : <X size={15} />}
-              <span>{rule.label}</span>
-            </li>
-          );
-        })}
-      </ul>
+      {/* Show only outstanding requirements, then a single success message. */}
+      {strength === passwordRules.length ? (
+        <p style={{ display: 'flex', alignItems: 'center', gap: 6, margin: '6px 0 0', fontSize: 12, color: 'var(--green, #3E654A)' }}>
+          <Check size={14} aria-hidden="true" />
+          All password requirements met.
+        </p>
+      ) : (
+        <p style={{ margin: '6px 0 0', fontSize: 12, lineHeight: 1.5 }}>
+          {passwordRules.filter((rule) => !rule.test(password)).map((rule) => rule.label).join(' · ')}
+        </p>
+      )}
     </div>
   );
 }

@@ -595,3 +595,64 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .guest-account-page .guest-account-security-tip svg { flex-shrink: 0; }
 .guest-account-page .guest-account-card .btn { font-family: var(--font-heading); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border-radius: 0; min-height: 42px; padding: 10px 18px; }
 @media (max-width: 480px) { .guest-account-page .guest-account-card .password-requirements ul { grid-template-columns: 1fr; } .guest-account-page .guest-account-card .btn { width: 100%; } }
+
+/* Keep branch information compact and aligned with the editorial room grid. */
+.branch-detail-page .hotel-content { padding: 28px 0; }
+.branch-detail-page .hotel-content h3 { margin: 24px 0 12px; }
+.branch-detail-page .hotel-content p { line-height: 1.65; }
+.branch-detail-page .amenities { gap: 12px 20px; }
+.branch-detail-page .policy-list { display: grid; gap: 10px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.branch-detail-page .policy-item { margin: 0; align-items: flex-start; font-size: 14px; line-height: 1.55; }
+.branch-detail-page .policy-item svg { flex-shrink: 0; margin-top: 2px; }
+.branch-detail-page .location-card { background: transparent; padding: 14px 0; border: 0; border-top: 1px solid var(--border); }
+@media (max-width: 640px) {
+  .branch-detail-page .policy-list { grid-template-columns: minmax(0, 1fr); }
+  .branch-detail-page .hotel-header { flex-wrap: wrap; }
+}
+
+/* Editorial guest authentication: keep the photograph and simplify the form. */
+.guest-app .guest-sign-in {
+  flex: 1;
+  min-height: calc(100vh - var(--nav-height));
+  padding: clamp(24px, 5vw, 64px) 20px;
+  background-image: linear-gradient(120deg, rgba(24, 43, 34, .64), rgba(24, 43, 34, .24)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85');
+}
+.guest-sign-in .auth-card {
+  box-sizing: border-box;
+  width: min(420px, 100%);
+  padding: clamp(22px, 4vw, 34px);
+  gap: 15px;
+  border: 1px solid #e1e6df;
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+}
+.guest-app .guest-sign-in .auth-card > h1 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+}
+.guest-sign-in .guest-sign-in-intro { text-align: center; color: #59645b; font-size: 13px; margin: -7px 0 4px; }
+.guest-sign-in .auth-tabs { background: transparent; padding: 0; gap: 0; border-radius: 0; border-bottom: 1px solid #dce5d9; }
+.guest-sign-in .auth-tabs button { font-family: var(--font-heading); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; border-radius: 0; border-bottom: 2px solid transparent; padding: 10px; }
+.guest-sign-in .auth-tabs button.active { color: var(--green); background: transparent; border-bottom-color: var(--green); box-shadow: none; }
+.guest-sign-in .auth-card label { font-size: 13px; font-weight: 500; gap: 6px; }
+.guest-sign-in .auth-card input { box-sizing: border-box; min-height: 44px; padding: 10px 12px; border-radius: 3px; background: #f7f9f5; font-size: 14px; font-weight: 400; }
+.guest-sign-in .password-input-wrapper input { padding-right: 44px; }
+.guest-sign-in .auth-card input:autofill { box-shadow: 0 0 0 1000px #f7f9f5 inset; }
+.guest-sign-in .auth-card input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #f7f9f5 inset; -webkit-text-fill-color: #263b2b; }
+.guest-sign-in .forgot-password-wrapper { margin: -4px 0 2px; }
+.guest-sign-in .forgot-password { font-size: 12px; color: var(--green); }
+.guest-sign-in .auth-card > .btn, .guest-sign-in .google-btn { min-height: 44px; border-radius: 0; font-size: 13px; padding: 10px 14px; margin: 0; }
+.guest-sign-in .auth-card > .btn { font-family: var(--font-heading); letter-spacing: .06em; text-transform: uppercase; }
+.guest-sign-in .google-btn { border-color: #cdd7cc; color: var(--green); }
+.guest-sign-in .auth-divider { margin: 0; font-size: 11px; }
+.guest-sign-in .password-requirements { margin: 0; padding: 0; }
+@media (max-width: 480px) {
+  .guest-app .guest-sign-in { padding: 24px 16px; }
+  .guest-sign-in .password-requirements ul { grid-template-columns: 1fr; }
+}
