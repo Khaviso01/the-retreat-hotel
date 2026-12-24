@@ -909,3 +909,6 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .retreat-viewer-thumbs img { width:70px; height:48px; object-fit:cover; }
 @media(max-width:600px) { .retreat-gallery { height:270px; grid-template-columns:2fr 1fr; } .retreat-gallery-1 { grid-template-columns:1fr; } .retreat-gallery-tile:nth-child(n+4) { display:none; } .retreat-gallery-4 .retreat-gallery-tile:nth-child(2) { grid-column:auto; } .retreat-photo-viewer { padding:12px; } .retreat-viewer-stage { gap:5px; } }
 @media(prefers-reduced-motion:reduce) { .retreat-gallery-tile img { transition:none; } }
+
+/* Customer portal shortcut */
+.admin-sidebar .admin-customer-link { text-decoration: none; box-sizing: border-box; }

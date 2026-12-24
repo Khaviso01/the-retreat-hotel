@@ -147,6 +147,10 @@ export function AdminSidebar() {
           {/* Divider between profile and sign out */}
           <div className="admin-sidebar-divider" />
 
+          <Link to="/" className="btn-admin-signout admin-customer-link" onClick={() => setOpen(false)}>
+            <span>Customer App</span>
+          </Link>
+
           {/* Sign out button */}
           <button
             type="button"
