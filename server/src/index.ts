@@ -32,6 +32,8 @@ app.use(
   paystackWebhookRouter
 );
 
+// Photo payloads are bounded separately from ordinary API requests.
+app.use(['/api/admin/rooms', '/api/admin/branches'], express.json({ limit: '6mb' }));
 app.use(express.json());
 
 // Existing API routes

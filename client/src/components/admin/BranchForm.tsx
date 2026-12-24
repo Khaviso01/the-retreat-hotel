@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PhotoPicker } from './PhotoPicker';
 import { AmenityPicker } from './AmenityPicker';
 import { uniqueAmenities } from '../../lib/amenities';
 import { type Branch } from '../../lib/api';
@@ -22,12 +23,16 @@ const [v, setV] = useState<Branch>({
   address: branch?.address ?? '',
   description: branch?.description ?? '',
   image: branch?.image ?? '',
+  gallery: branch?.gallery ?? [],
   rating: branch?.rating ?? 0,
   amenities: uniqueAmenities(branch?.amenities ?? []),
   policies: branch?.policies ?? [],
   cancellationHours: branch?.cancellationHours ?? 48,
 });
 
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [reading, setReading] = useState(false);
   const set = (k: keyof Branch, value: unknown) =>
     setV((prev) => ({ ...prev, [k]: value }));
 
@@ -38,13 +43,16 @@ const [v, setV] = useState<Branch>({
       className="form-grid"
       onSubmit={async (e) => {
         e.preventDefault();
-        await onSave(v);
+        if (reading || busy) return;
+        if (!v.image) { setError('Choose a cover image.'); return; }
+        setBusy(true); setError('');
+        try { await onSave(v); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
       }}
     >
-      {(['name', 'city', 'address', 'description', 'image'] as const).map(
+      {(['name', 'city', 'address', 'description'] as const).map(
         (k) => (
           <label key={k} className={k === 'description' ? 'full' : ''}>
-            {k === 'image' ? 'Image URL' : k.charAt(0).toUpperCase() + k.slice(1)}
+            {k.charAt(0).toUpperCase() + k.slice(1)}
             <input
               required
               placeholder={placeholders[k]}
@@ -84,14 +92,16 @@ const [v, setV] = useState<Branch>({
 
 
 
+      <PhotoPicker cover={v.image} gallery={v.gallery ?? []} onCover={value => set('image', value)} onGallery={value => set('gallery', value)} onBusy={setReading} />
+      {error && <p className="error full">{error}</p>}
       <AmenityPicker value={v.amenities} onChange={items => set('amenities', items)} />
 
       <div className="actions full">
         <button type="button" className="btn outline" onClick={onCancel}>
           Cancel
         </button>
-        <button type="submit" className="btn">
-  {branch ? 'Save Branch' : 'Add Branch'}
+        <button type="submit" className="btn" disabled={busy || reading}>
+  {busy ? 'Saving...' : branch ? 'Save Branch' : 'Add Branch'}
 </button>
       </div>
     </form>

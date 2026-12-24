@@ -38,6 +38,15 @@ function asyncRoute(
   };
 }
 
+// Accept legacy image URLs and bounded JPEG uploads produced by the file picker.
+const photo = z.string().max(800000).refine(value => {
+  if (!value.startsWith('data:')) return true;
+  if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)) return false;
+  const bytes = Buffer.from(value.split(',')[1], 'base64');
+  return bytes.length <= 550000 && bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255;
+}, 'Invalid or oversized image.');
+const gallery = z.array(photo).max(6);
+
 // Validation for hotel rooms.
 const roomSchema = z.object({
   branchId: z.string().min(1),
@@ -46,7 +55,8 @@ const roomSchema = z.object({
   capacity: z.number().int().positive(),
   price: z.number().int().positive(),
   available: z.boolean(),
-  image: z.string().optional(),
+  image: photo.optional(),
+  gallery: gallery.optional(),
   description: z.string().optional()
 });
 
@@ -56,7 +66,8 @@ const branchSchema = z.object({
   city: z.string().trim().min(1),
   address: z.string().trim().min(1),
   description: z.string().trim(),
-  image: z.string().trim(),
+  image: photo,
+  gallery: gallery.optional(),
   rating: z.number().min(0).max(5),
   amenities: z.array(z.string().trim().min(1)),
   policies: z.array(z.string().trim().min(1)).optional(),
@@ -369,6 +380,7 @@ router.post(
         price: values.price,
         available: values.available,
         image: values.image || roomImages[0],
+        gallery: values.gallery ?? [],
         description: values.description || ''
       }
     });

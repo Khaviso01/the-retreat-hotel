@@ -298,3 +298,7 @@ Ensure `vercel.json` rewrites frontend paths to `index.html` so direct visits to
 ## License
 
 No license has been specified for this project.
+
+### Photo uploads
+
+After updating the project, run `npx prisma migrate deploy --schema server/prisma/schema.prisma` and `npx prisma generate --schema server/prisma/schema.prisma` from the root with DATABASE_URL available (or run from server with its .env and omit the schema flag). Restart the API. Branch and room forms accept a cover and up to six gallery photos. Photos are resized and stored as JPEG data URLs in PostgreSQL; existing URLs remain supported. For large-scale deployments, migrate photo storage to object storage to reduce database and API payloads.

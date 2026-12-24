@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { PhotoPicker } from './PhotoPicker';
 import { type Room, type Branch } from '../../lib/api';
 
 // Collect room details for creation or editing and submit them through the supplied save handler.
@@ -21,8 +22,10 @@ export function RoomForm({
     price: initial?.price || 1850,
     available: initial?.available ?? true,
     image: initial?.image || '',
+    gallery: initial?.gallery ?? [],
     description: initial?.description || '',
   });
+  const [reading, setReading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -31,6 +34,8 @@ export function RoomForm({
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (reading || busy) return;
+    if (!v.image) { setError('Choose a cover image.'); return; }
     setBusy(true);
     setError('');
     try {
@@ -109,15 +114,7 @@ export function RoomForm({
           <option value="false">Unavailable</option>
         </select>
       </label>
-      <label className="full">
-        Room Image URL
-        <input
-          type="url"
-          placeholder="Enter image URL"
-          value={v.image}
-          onChange={(e) => set('image', e.target.value)}
-        />
-      </label>
+      <PhotoPicker cover={v.image} gallery={v.gallery ?? []} onCover={value => set('image', value)} onGallery={value => set('gallery', value)} onBusy={setReading} />
       <label className="full">
         Description
         <textarea
@@ -127,15 +124,12 @@ export function RoomForm({
           onChange={(e) => set('description', e.target.value)}
         />
       </label>
-      {v.image && (
-        <img className="form-preview" src={v.image} alt="Room preview" />
-      )}
       {error && <p className="error full">{error}</p>}
       <div className="actions full">
         <button type="button" className="btn outline" onClick={onCancel}>
           Cancel
         </button>
-        <button className="btn" disabled={busy}>
+        <button className="btn" disabled={busy || reading}>
           {busy ? 'Saving...' : initial ? 'Save Changes' : 'Add Room'}
         </button>
       </div>

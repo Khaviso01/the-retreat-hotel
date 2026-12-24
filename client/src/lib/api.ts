@@ -14,6 +14,7 @@ export type Branch = {
   address: string;
   description: string;
   image: string;
+  gallery?: string[];
   rating: number;
   reviewCount?: number;
   amenities: string[];
@@ -31,6 +32,7 @@ export type Room = {
   price: number;
   available: boolean;
   image: string;
+  gallery?: string[];
   description: string;
 };
 
