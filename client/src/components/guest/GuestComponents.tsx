@@ -18,6 +18,7 @@ import { Stars, Status } from '../shared/Shared';
 
 // Collect destination, stay dates, and guest count for hotel searches.
 
+// Collect accommodation search criteria.
 export function SearchWidget({ branches }: { branches: Branch[] }) {
   const navigate = useNavigate();
 
@@ -462,6 +463,7 @@ export function NotificationCard({
 
 // Link guests to bookings, favourites, notifications, and hotel branches.
 
+// Provide navigation to guest account features.
 export function ProfileLinks() {
   const links = [
     {

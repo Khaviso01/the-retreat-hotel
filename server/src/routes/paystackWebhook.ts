@@ -127,6 +127,7 @@ router.post('/', async (req, res) => {
           status: BookingStatus.PENDING
         },
         data: {
+          // Record the gateway payment without automatically approving the reservation.
           paymentStatus: PaymentStatus.SUCCESS,
           paidAt: new Date(payment.paid_at!)
         }

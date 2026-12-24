@@ -1,6 +1,7 @@
 
 const PAYSTACK_BASE_URL = 'https://api.paystack.co';
 
+// Require the server-side Paystack secret before making gateway requests.
 function getSecretKey(): string {
   const key = process.env.PAYSTACK_SECRET_KEY;
 
@@ -35,6 +36,7 @@ export type VerifiedPayment = {
   };
 };
 
+// Send authenticated requests to Paystack and unwrap the gateway response.
 async function paystackRequest<T>(
   endpoint: string,
   options: RequestInit = {}

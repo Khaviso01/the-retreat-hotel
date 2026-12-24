@@ -295,6 +295,7 @@ export function AdminBookings() {
 // Display hotel branches and allow administrators to edit their details.
 
 
+// Present administrator branches data and relevant management controls.
 export function AdminBranches() {
   const { data: branches, reload } =
     useAdminData<Branch[]>('/branches');
@@ -696,6 +697,7 @@ export function AdminUsers() {
 
 // Display guest reviews, including ratings and written feedback.
 
+// Present administrator reviews data and relevant management controls.
 export function AdminReviews() {
   const { data: reviews } = useAdminData<{
     id: string;

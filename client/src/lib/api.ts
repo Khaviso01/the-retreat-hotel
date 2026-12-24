@@ -90,7 +90,7 @@ export type Stats = {
 // Utility function to format a number as South African Rand currency
 export const money = (amount: number) => 'R' + amount.toLocaleString('en-ZA');
 
-// Utility function to format a date string into a more readable format
+// Send API requests with the stored session token and normalize error responses.
 export const api = async <T>(path: string, options: RequestInit = {}): Promise<T> => {
   const token = localStorage.getItem('retreat_token');
   const API_URL = import.meta.env.VITE_API_URL || '/api';

@@ -21,13 +21,17 @@ export const amenityCatalogue = [
   { id: 'pets', label: 'Pet Friendly', icon: PawPrint, aliases: [] },
 ];
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+// Resolve a stored amenity to its catalogue entry.
 export function findAmenity(value: string) {
   return amenityCatalogue.find(a => [a.label, ...a.aliases].some(name => normalize(name) === normalize(value)));
 }
+// Normalize amenity names for matching.
 export function amenityKey(value: string) {
   return findAmenity(value)?.id ?? `custom:${value.trim().toLowerCase()}`;
 }
+// Resolve the catalogue icon with a fallback for unknown amenities.
 export function amenityIcon(value: string) { return findAmenity(value)?.icon ?? CircleCheck; }
+// Remove duplicate amenities using their normalized names.
 export function uniqueAmenities(values: string[]) {
   const seen = new Set<string>();
   return values.map(v => v.trim()).filter(v => {

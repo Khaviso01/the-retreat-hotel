@@ -38,6 +38,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     action: () => void | Promise<void>;
   } | null>(null);
 
+  // Persist the authenticated session for subsequent requests and page reloads.
   const persist = (u: User, token: string) => {
     localStorage.setItem('retreat_token', token);
     localStorage.setItem('retreat_user', JSON.stringify(u));

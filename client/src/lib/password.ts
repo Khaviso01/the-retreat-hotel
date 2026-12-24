@@ -22,10 +22,12 @@ export const passwordRules = [
   },
 ];
 
+// Enforce the password policy before accepting a new password.
 export function isStrongPassword(password: string): boolean {
   return passwordRules.every((rule) => rule.test(password));
 }
 
+// Calculate password strength from the configured rules.
 export function getPasswordStrength(password: string): number {
   return passwordRules.filter((rule) => rule.test(password)).length;
 }

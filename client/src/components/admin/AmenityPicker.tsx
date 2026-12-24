@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { ChevronDown, Plus, X, Check } from 'lucide-react';
 import { amenityCatalogue, amenityIcon, amenityKey, findAmenity } from '../../lib/amenities';
 
+// Select facilities from the predefined amenity catalogue.
 export function AmenityPicker({ value, onChange }: { value: string[]; onChange: (value: string[]) => void }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');

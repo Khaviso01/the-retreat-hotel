@@ -1,6 +1,7 @@
 import { Star } from 'lucide-react';
 import type { Review } from '../../lib/api';
 
+// Present the rating, review text and guest identity in a shared testimonial card.
 export function GuestReviewCard({ review }: { review: Review }) {
   const name = review.user?.name?.trim() || 'Guest';
   const initials = name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();

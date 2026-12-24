@@ -44,6 +44,7 @@ const quickLinks = [
   },
 ];
 
+// Present the guest account overview and links to account features.
 export function GuestProfileDashboard({
   name,
   email,

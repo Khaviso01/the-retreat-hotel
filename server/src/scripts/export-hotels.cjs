@@ -1,3 +1,4 @@
+// Export hotel data for backup or migration.
 
 const { PrismaClient } = require("@prisma/client");
 const fs = require("node:fs");

@@ -25,6 +25,7 @@ async function prepare(file: File): Promise<string> {
   } finally { URL.revokeObjectURL(url); }
 }
 
+// Manage cover and gallery image selections for accommodation forms.
 export function PhotoPicker({cover, gallery, onCover, onGallery, onBusy}: {
   cover: string; gallery: string[]; onCover: (value: string) => void;
   onGallery: (value: string[]) => void; onBusy: (value: boolean) => void;

@@ -1,3 +1,4 @@
+// Configure the Vite development and build environment.
 import { defineConfig } from 'vite';
 
 export default defineConfig({

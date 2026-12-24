@@ -6,6 +6,7 @@ type PasswordRequirementsProps = {
   password: string;
 };
 
+// Show the password policy and validation feedback.
 export function PasswordRequirements({
   password,
 }: PasswordRequirementsProps) {

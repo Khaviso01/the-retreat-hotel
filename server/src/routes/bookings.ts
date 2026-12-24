@@ -341,6 +341,7 @@ router.patch(
       if (booking.status === BookingStatus.CANCELLED || status === 'pending') {
         throw new BookingCancellationError('This status transition is not allowed.');
       }
+      // Manual approval requires a pending reservation with a verified payment.
       if (status === 'confirmed' && (booking.status !== BookingStatus.PENDING || booking.paymentStatus !== PaymentStatus.SUCCESS)) {
         throw new BookingCancellationError('Only pending reservations with verified payment can be approved.');
       }

@@ -255,6 +255,7 @@ router.post(
           status: BookingStatus.PENDING
         },
         data: {
+          // Record verified payment separately from administrator approval.
           paymentStatus: PaymentStatus.SUCCESS,
           paidAt: new Date(payment.paid_at!)
         }

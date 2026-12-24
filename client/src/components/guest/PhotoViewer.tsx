@@ -5,7 +5,9 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 export function PhotoViewer({ photos, name, start, close }: { photos: string[]; name: string; start: number; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState(start);
+  // Wrap navigation so the first and last photographs remain connected.
   const move = (step: number) => setActive(i => (i + step + photos.length) % photos.length);
+  // Lock background scrolling while the modal is open and restore it on close.
   useEffect(() => {
     const node = dialog.current;
     node?.showModal();

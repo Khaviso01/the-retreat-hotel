@@ -20,6 +20,7 @@ import { useApp } from '../../context/AppContext';
 import RetreatLogo from '../../../assets/the-retreat-logo.png';
 import RetreatLogoWhite from '../../../assets/the-retreat-logo-white.png';
 
+// Render the shared hotel identity.
 export function Brand({
   variant = 'guest',
 }: {
@@ -45,6 +46,7 @@ const adminLinks = [
   ['/admin/notifications', 'Notifications', Bell],
 ] as const;
 
+// Provide administrator navigation and access to the customer application.
 export function AdminSidebar() {
   const [open, setOpen] = React.useState(false);
   const navigate = useNavigate();
@@ -168,6 +170,7 @@ export function AdminSidebar() {
 }
 
 
+// Render a consistent page heading.
 export function PageTitle({
   title,
   subtitle,
@@ -188,6 +191,7 @@ export function PageTitle({
   );
 }
 
+// Present feedback when no records are available.
 export function Empty({ message }: { message: string }) {
   return (
     <div className="empty">
@@ -197,10 +201,12 @@ export function Empty({ message }: { message: string }) {
   );
 }
 
+// Present feedback while data is loading.
 export function Loading() {
   return <div className="loading" role="status">Loading The Retreat...</div>;
 }
 
+// Display the accommodation rating.
 export function Stars({ rating }: { rating: number }) {
   return (
     <span className="stars">
@@ -209,6 +215,7 @@ export function Stars({ rating }: { rating: number }) {
   );
 }
 
+// Present a readable status indicator.
 export function Status({ value }: { value: string }) {
   const statusClass = value
     .toLowerCase()
@@ -222,6 +229,7 @@ export function Status({ value }: { value: string }) {
   );
 }
 
+// Provide compact navigation for smaller screens.
 export function BottomNav() {
   return (
     <nav className="bottom-nav">

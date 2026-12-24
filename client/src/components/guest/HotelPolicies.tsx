@@ -4,6 +4,7 @@ interface HotelPoliciesProps {
   items: string[];
 }
 
+// Present accommodation policies.
 export function HotelPolicies({ items }: HotelPoliciesProps) {
   return (
     <section className="hotel-policies">

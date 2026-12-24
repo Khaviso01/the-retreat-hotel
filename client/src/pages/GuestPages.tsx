@@ -143,6 +143,7 @@ export function Home() {
 
 // Branches component displays a list of available branches with filtering options.
 
+// Display available hotel branches.
 export function Branches() {
   const [params] = useSearchParams();
   const { data: branches } = useData<Branch[]>('/branches');
