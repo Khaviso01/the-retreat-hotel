@@ -227,46 +227,38 @@ export function AdminBookings() {
   const { data: users } = useAdminData<User[]>('/admin/users');
   const { confirm, toast } = useApp();
 
-  // Confirm and submit a booking status update.
-  const update = (b: Booking, status: Booking['status']) =>
-    confirm(
-      `${status === 'confirmed' ? 'Approve' : 'Cancel'} booking ${b.id}?`,
-      async () => {
-        await send('/bookings/' + b.id, 'PATCH', { status });
-        toast('Booking ' + status + '!');
-        reload();
-      }
-    );
+  const [busyId, setBusyId] = useState<string | null>(null);
 
-  // Confirm and remove a user without booking history.
-  const handleDeleteUser = (user: User) => {
-    confirm(
-      `Are you sure you want to remove ${user.name}? This action cannot be undone.`,
-      async () => {
-        try {
-          await send(
-            `/admin/users/${user.id}`,
-            'DELETE'
-          );
-
-          toast('User removed successfully!');
-          reload();
-        } catch (err) {
-          toast(
-            err instanceof Error
-              ? err.message
-              : 'Failed to remove user.'
-          );
-        }
-      }
-    );
+  // Verify the stored transaction on the server; never approve manually.
+  const verify = async (b: Booking) => {
+    if (busyId) return;
+    setBusyId(b.id);
+    try {
+      await send('/payments/verify', 'POST', { bookingId: b.id });
+      toast('Payment verified. Booking confirmed.');
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Payment verification failed.');
+    } finally {
+      await reload();
+      setBusyId(null);
+    }
   };
+
+  const cancel = (b: Booking) => confirm(`Cancel booking ${b.id}?`, async () => {
+    try {
+      await send('/bookings/' + b.id, 'PATCH', { status: 'cancelled' });
+      toast('Booking cancelled.');
+      await reload();
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Cancellation failed.');
+    }
+  });
 
   return (
     <AdminLayout>
       <PageTitle
         title="Manage Bookings"
-        subtitle="Approve and manage guest reservations"
+        subtitle="Verify payments and manage guest reservations"
       />
 
       <div className="panel">
@@ -276,7 +268,9 @@ export function AdminBookings() {
             rooms={rooms}
             users={users ?? []}
             usersLoaded={!!users}
-            onStatus={update}
+            onCancel={cancel}
+            onVerify={verify}
+            busyId={busyId}
           />
         ) : (
           <Loading />

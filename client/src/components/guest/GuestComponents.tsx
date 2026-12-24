@@ -7,10 +7,6 @@ import {
   Search,
   Share2,
   Users,
-  Wifi,
-  Waves,
-  Coffee,
-  Dumbbell,
   Bell,
   CheckCircle,
   Star,
@@ -330,23 +326,7 @@ export function RoomCard({ room, choose }: { room: Room; choose: (room: Room) =>
   );
 }
 
-// Present hotel amenities with accompanying icons.
-export function Amenities({ items }: { items: string[] }) {
-  const icons = [Wifi, Waves, Coffee, Dumbbell];
-  return (
-    <div className="amenities">
-      {items.map((a, i) => {
-        const Icon = icons[i % icons.length];
-        return (
-          <span key={a}>
-            <Icon size={20} />
-            {a}
-          </span>
-        );
-      })}
-    </div>
-  );
-}
+export { Amenities } from './HotelFacilities';
 
 // Combine the branch image with supporting room and pool photography.
 export function HotelGallery({ branch }: { branch: Branch }) {

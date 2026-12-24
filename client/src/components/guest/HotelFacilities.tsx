@@ -1,26 +1,12 @@
-import {
-  Wifi,
-  Waves,
-  Coffee,
-  Dumbbell,
-} from 'lucide-react';
+import { amenityIcon, amenityKey, uniqueAmenities } from '../../lib/amenities';
 
-// Present hotel amenities with accompanying icons.
+// Resolve each icon from the shared catalogue, never from its list position.
 export function Amenities({ items }: { items: string[] }) {
-  const icons = [Wifi, Waves, Coffee, Dumbbell];
-  return (
-    <div className="amenities">
-      {items.map((a, i) => {
-        const Icon = icons[i % icons.length];
-        return (
-          <span key={a}>
-            <Icon size={20} />
-            {a}
-          </span>
-        );
-      })}
-    </div>
-  );
+  return <div className="amenities">
+    {uniqueAmenities(items).map(name => {
+      const Icon = amenityIcon(name);
+      return <span key={amenityKey(name)}><Icon size={20}/>{name}</span>;
+    })}
+  </div>;
 }
-
 export { Amenities as HotelFacilities };

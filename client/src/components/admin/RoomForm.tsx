@@ -48,6 +48,7 @@ export function RoomForm({
         Room Name
         <input
           required
+          placeholder="e.g. Executive Room"
           value={v.name}
           onChange={(e) => set('name', e.target.value)}
         />
@@ -82,6 +83,7 @@ export function RoomForm({
           type="number"
           min="1"
           required
+          placeholder="e.g. 2"
           value={v.capacity}
           onChange={(e) => set('capacity', Number(e.target.value))}
         />
@@ -92,6 +94,7 @@ export function RoomForm({
           type="number"
           min="1"
           required
+          placeholder="e.g. 1850"
           value={v.price}
           onChange={(e) => set('price', Number(e.target.value))}
         />
@@ -110,7 +113,7 @@ export function RoomForm({
         Room Image URL
         <input
           type="url"
-          placeholder="https://images.unsplash.com/..."
+          placeholder="Enter image URL"
           value={v.image}
           onChange={(e) => set('image', e.target.value)}
         />
@@ -119,6 +122,7 @@ export function RoomForm({
         Description
         <textarea
           rows={4}
+          placeholder="Describe the room and its features"
           value={v.description}
           onChange={(e) => set('description', e.target.value)}
         />

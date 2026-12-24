@@ -173,7 +173,7 @@ router.post(
     const booking = await prisma.booking.findFirst({
       where: {
         id: bookingId,
-        userId: req.auth!.sub
+        ...(req.auth!.role !== 'admin' && { userId: req.auth!.sub })
       }
     });
 
@@ -194,6 +194,11 @@ router.post(
         status: 'confirmed',
         paymentStatus: 'success'
       });
+      return;
+    }
+
+    if (booking.status === BookingStatus.CANCELLED) {
+      res.status(409).json({ error: 'Cancelled bookings require payment reconciliation.' });
       return;
     }
 
@@ -244,7 +249,7 @@ router.post(
       const result = await tx.booking.updateMany({
         where: {
           id: booking.id,
-          userId: req.auth!.sub,
+          userId: booking.userId,
           paymentReference: payment.reference,
           paymentStatus: PaymentStatus.PENDING,
           status: BookingStatus.PENDING

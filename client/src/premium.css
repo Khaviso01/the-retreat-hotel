@@ -761,3 +761,39 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .admin-main .manage-bookings-table .booking-customer { font-weight: 600; min-width: 110px; white-space: normal; }
 .admin-main .manage-bookings-table .table-actions { gap: 4px; flex-wrap: wrap; }
 .admin-main .manage-bookings-table .table-action { padding: 4px; font-size: 11px; }
+
+/* Keep branch cards independent of uploaded image proportions. */
+.admin-main .admin-branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.admin-main .admin-branch { display: grid; grid-template-columns: 40% minmax(0, 1fr); height: 210px; gap: 0; border-radius: 0; }
+.admin-main .admin-branch img { display: block; width: 100%; height: 210px; min-height: 0; object-fit: cover; object-position: center; background: var(--cream); }
+.admin-main .admin-branch > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; min-width: 0; padding: 18px; overflow: hidden; }
+.admin-main .admin-branch :is(h3,p) { margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.admin-main .admin-branch h3 { font-size: 14px; }
+.admin-main .admin-branch .btn { margin-top: auto; flex-shrink: 0; }
+
+/* Shared administration form controls, including room and branch editors. */
+.admin-main :is(.form-grid,.admin-user-form) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.admin-main :is(.form-grid,.admin-user-form) label { display: flex; flex-direction: column; gap: 7px; font-family: var(--font-heading); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.admin-main :is(.form-grid,.admin-user-form) :is(input,select,textarea) { box-sizing: border-box; width: 100%; min-width: 0; height: 44px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: white; font-family: var(--font-primary); font-size: 14px; font-weight: 400; color: var(--green); }
+.admin-main :is(.form-grid,.admin-user-form) textarea { height: 100px; resize: vertical; }
+.admin-main :is(.form-grid,.admin-user-form) :is(input,textarea)::placeholder { color: var(--muted); opacity: 1; }
+.admin-main :is(.form-grid,.admin-user-form) :is(input,select,textarea):focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.admin-main :is(.form-grid,.admin-user-form) .btn { min-height: 44px; }
+.admin-main .form-grid .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.admin-main .form-preview { width: 220px; height: 140px; max-width: 100%; object-fit: cover; }
+@media (max-width: 1050px) { .admin-main .admin-branch-grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 700px) {
+  .admin-main :is(.form-grid,.admin-user-form) { grid-template-columns: minmax(0,1fr); }
+  .admin-main .admin-branch { grid-template-columns: minmax(0,1fr); grid-template-rows: 180px 160px; height: 340px; }
+  .admin-main .admin-branch img { height: 180px; }
+}
+
+/* Shared amenity selector for branch creation and editing. */
+.amenity-picker-trigger { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--border); border-radius:6px; background:white; color:var(--green); font:inherit; cursor:pointer; }
+.amenity-picker-panel { display:grid; gap:10px; padding:12px; border:1px solid var(--border); border-radius:6px; background:white; }
+.amenity-picker-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:4px; max-height:240px; overflow:auto; }
+.amenity-picker-option { display:flex; align-items:center; gap:9px; min-height:38px; padding:8px; border:0; border-radius:4px; background:transparent; color:var(--green); font:inherit; text-align:left; cursor:pointer; }
+.amenity-picker-option span { flex:1; }
+.amenity-picker-option:hover, .amenity-picker-option[aria-pressed="true"] { background:var(--cream); }
+.amenity-picker-option:focus-visible,.amenity-picker-trigger:focus-visible { outline:2px solid var(--green); outline-offset:1px; }
+.amenity-picker-empty { color:var(--muted); padding:8px; }

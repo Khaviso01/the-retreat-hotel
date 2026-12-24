@@ -26,6 +26,7 @@ export function NotificationComposer({
         Notification Title
         <input
           required
+          placeholder="e.g. Important booking update"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
@@ -35,6 +36,7 @@ export function NotificationComposer({
         <textarea
           required
           rows={5}
+          placeholder="Write your message to guests"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
         />

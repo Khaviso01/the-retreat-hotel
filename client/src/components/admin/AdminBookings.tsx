@@ -10,13 +10,17 @@ export function BookingsTable({
   rooms,
   users,
   usersLoaded,
-  onStatus,
+  onCancel,
+  onVerify,
+  busyId,
 }: {
   bookings: Booking[];
   rooms: Room[];
   users: User[];
   usersLoaded: boolean;
-  onStatus: (b: Booking, status: Booking['status']) => void;
+  onCancel: (b: Booking) => void;
+  onVerify: (b: Booking) => void;
+  busyId: string | null;
 }) {
   // Match reservations to the customer account using its stored ID.
   const customerNames = new Map(users.map(user => [user.id, user.name]));
@@ -33,6 +37,7 @@ export function BookingsTable({
             <th>Guests</th>
             <th>Total</th>
             <th>Status</th>
+            <th>Payment</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -51,23 +56,26 @@ export function BookingsTable({
               <td>
                 <Status value={b.status} />
               </td>
+              <td><Status value={b.paymentStatus === 'success' ? 'success' : b.paymentStatus || 'Unknown'} /></td>
               
 <td>
   <div className="table-actions">
     {b.status === 'pending' && (
       <button
         className="table-action"
-        onClick={() => onStatus(b, 'confirmed')}
+        disabled={busyId !== null}
+        onClick={() => onVerify(b)}
       >
         <CheckCircle size={17} />
-        Approve
+        {busyId === b.id ? 'Verifying…' : 'Verify Payment'}
       </button>
     )}
 
     {b.status !== 'cancelled' && (
       <button
         className="table-action red"
-        onClick={() => onStatus(b, 'cancelled')}
+        disabled={busyId !== null}
+        onClick={() => onCancel(b)}
       >
         Cancel
       </button>
