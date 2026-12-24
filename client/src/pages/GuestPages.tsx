@@ -29,6 +29,7 @@ import { BookingForm } from '../components/guest/BookingForm';
 import { BookingSummary } from '../components/guest/BookingSummary';
 import { BookingCard } from '../components/guest/BookingCard';
 import { NotificationCard } from '../components/guest/NotificationCard';
+import { GuestReviewCard } from '../components/guest/GuestReviewCard';
 import { GuestProfileDashboard } from '../components/guest/GuestProfileDashboard';
 import '../styles.css';
 
@@ -126,33 +127,7 @@ export function Home() {
         ) : reviews.length > 0 ? (
           <div className="home-review-grid">
             {reviews.slice(0, 3).map((review) => (
-              <article className="panel home-review-card" key={review.id}>
-                <Stars rating={review.rating} />
-
-                <p className="home-review-text">
-                  "{review.text}"
-                </p>
-
-                <div className="home-review-author">
-                  <strong>{review.user?.name ?? 'Guest'}</strong>
-
-                  {review.branch?.name && (
-                    <span className="muted">
-                      {review.branch.name}
-                    </span>
-                  )}
-
-                  {review.createdAt && (
-                    <small className="muted">
-                      {new Date(review.createdAt).toLocaleDateString('en-ZA', {
-                        day: 'numeric',
-                        month: 'short',
-                        year: 'numeric',
-                      })}
-                    </small>
-                  )}
-                </div>
-              </article>
+              <GuestReviewCard key={review.id} review={review} />
             ))}
           </div>
         ) : (
@@ -1132,10 +1107,7 @@ export function Reviews() {
         </div>
         <div className="review-list">
           {data?.map((r) => (
-            <div className="panel" key={r.id}>
-              <Stars rating={r.rating} />
-              <p>{r.text}</p>
-            </div>
+            <GuestReviewCard key={r.id} review={r} />
           ))}
         </div>
       </main>
