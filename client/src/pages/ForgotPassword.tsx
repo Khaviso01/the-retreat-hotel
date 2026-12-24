@@ -72,10 +72,9 @@ export function ForgotPassword() {
   };
 
   return (
-    <main className="auth-page">
+    <main className="auth-page password-recovery-page">
       <div className="auth-card">
-        <h1>The Retreat</h1>
-        <h2>Forgot Password?</h2>
+        <h1>Forgot Password?</h1>
 
         <p>
           Enter your email address to receive a password reset link.
@@ -117,7 +116,7 @@ export function ForgotPassword() {
           </p>
         )}
 
-        <Link to="/login">
+        <Link to="/login" className="recovery-back">
           Back to Login
         </Link>
       </div>

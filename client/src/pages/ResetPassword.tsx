@@ -71,15 +71,13 @@ export function ResetPassword() {
   };
 
   return (
-    <main className="auth-page">
+    <main className="auth-page password-recovery-page">
       <div className="auth-card">
-        <h1>The Retreat</h1>
-        <small>HOTELS & SUITES</small>
 
         {success ? (
           <>
             <LockKeyhole size={36} />
-            <h2>Password Reset Successful!</h2>
+            <h1>Password Reset Successful!</h1>
 
             <p className="muted">
               Your password has been updated successfully.
@@ -95,7 +93,7 @@ export function ResetPassword() {
           </>
         ) : (
           <>
-            <h2>Reset Password</h2>
+            <h1>Reset Password</h1>
 
             <p className="muted">
               Enter your new password below.
@@ -169,7 +167,7 @@ export function ResetPassword() {
               </form>
             )}
 
-            <Link to="/login" className="back">
+            <Link to="/login" className="recovery-back">
               <ArrowLeft size={16} />
               Back to Login
             </Link>
