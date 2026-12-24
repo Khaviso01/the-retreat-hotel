@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import RetreatLogoWhite from '../../../assets/the-retreat-logo-white.png';
 import { api, type Branch } from '../../lib/api';
 
 // Group guest navigation and load destinations only when requested.
@@ -27,7 +28,10 @@ export function GuestFooter() {
     <footer className="footer">
       <div className="footer-inner">
         <div className="footer-intro">
-          <h2 className="footer-brand">The Retreat Hotels &amp; Suites</h2>
+          {/* Link the existing white brand logo back to the guest homepage. */}
+          <Link to="/" className="footer-logo" aria-label="The Retreat Hotels & Suites home">
+            <img src={RetreatLogoWhite} alt="The Retreat Hotels & Suites" />
+          </Link>
           <p>Thoughtful stays across South Africa.</p>
         </div>
         <nav className="footer-links" aria-label="Explore The Retreat">
