@@ -55,6 +55,8 @@ export function BranchCard({ branch }: { branch: Branch }) {
           {branch.address}
         </p>
 
+        {branch.description && <p className="branch-description">{branch.description}</p>}
+
         <Link className="btn small" to={'/branches/' + branch.id}>
           Explore Hotel <ChevronRight size={16} />
         </Link>

@@ -377,3 +377,17 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .guest-app .hero h1 { letter-spacing: .08em; }
   .guest-app .home-search { margin-top: -28px; }
 }
+
+
+/* Editorial hotel grid: consistent photography and aligned property details. */
+.guest-app .branch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.guest-app .branch-card { background: #fff; border: 1px solid var(--border); border-radius: 0; box-shadow: none; padding: 8px; }
+.guest-app .branch-card > a { border-radius: 0; }
+.guest-app .branch-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.guest-app .branch-body { padding: 14px 10px 12px; gap: 8px; }
+.guest-app .branch-body h3 { font-family: var(--font-heading); font-size: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 4px 0; }
+.guest-app .branch-body p { min-height: 0; margin: 0; font-size: 13px; line-height: 1.6; }
+.guest-app .branch-body .branch-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-bottom: 8px; }
+.guest-app .branch-body .btn { align-self: flex-start; margin-top: auto; border: 1px solid var(--green); border-radius: 0; padding: 8px 12px; min-height: 36px; font-size: 12px; }
+@media (max-width: 1000px) { .guest-app .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+@media (max-width: 600px) { .guest-app .branch-grid { grid-template-columns: 1fr; gap: 24px; } }
