@@ -912,3 +912,18 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 
 /* Customer portal shortcut */
 .admin-sidebar .admin-customer-link { text-decoration: none; box-sizing: border-box; }
+
+/* Editorial feature panels over hotel photography, with a solid fallback. */
+.guest-app .promo.stay-features {
+  background: #292c29 linear-gradient(rgba(18, 22, 20, .65), rgba(18, 22, 20, .72));
+  background-image: linear-gradient(rgba(18, 22, 20, .65), rgba(18, 22, 20, .72)), url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1920&q=85');
+  background-position: center;
+  background-size: cover;
+  padding: clamp(56px, 7vw, 100px) 0;
+}
+.stay-feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); margin-top: 40px; }
+.stay-feature { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; min-height: 190px; padding: 24px 16px; border: 0; background: rgba(255,255,255,.12); }
+.guest-app .stay-feature h3 { color: #fff; font-family: var(--font-heading); font-size: clamp(18px, 2vw, 24px); font-weight: 500; line-height: 1.25; letter-spacing: .055em; text-transform: uppercase; margin: 0; }
+.guest-app .promo .stay-feature p { color: #fff; font-family: var(--font-primary); font-size: 15px; line-height: 1.5; margin: 0; }
+@media (max-width: 850px) { .stay-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .stay-feature-grid { grid-template-columns: 1fr; margin-top: 28px; } .stay-feature { min-height: 130px; } }

@@ -17,6 +17,7 @@ import {
 import { GuestNav } from '../components/guest/GuestNavbar';
 import { GuestFooter } from '../components/guest/GuestFooter';
 import { Hero } from '../components/guest/Hero';
+import { StayFeatures } from '../components/guest/StayFeatures';
 import { HotelSearch } from '../components/guest/HotelSearch';
 import { HotelCard } from '../components/guest/HotelCard';
 import { FavouriteButton } from '../components/guest/FavouriteButton';
@@ -101,13 +102,7 @@ export function Home() {
           ))}
         </div>
       </section>
-      <section className="promo">
-        {/* Keep the editorial introduction aligned with the page grid. */}
-        <div className="container">
-          <h2>Unforgettable stays across South Africa.</h2>
-          <p>Comfort, discovery and thoughtful hospitality — all in one place.</p>
-        </div>
-      </section>
+      <StayFeatures />
 
 
       {/* Guest reviews displayed on the landing page */}
