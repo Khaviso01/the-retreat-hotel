@@ -494,3 +494,19 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .payment-result-home { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #3e654a; color: #3e654a; text-decoration: none; }
 .payment-result-home:hover { background: #e8eee5; }
 @media (max-width: 480px) { .payment-result-actions > * { width: 100%; } }
+
+/* Reservation history follows the same editorial grid as the hotel listings. */
+.guest-app .booking-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: stretch; }
+.guest-app .booking-list .booking-card { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-width: 0; padding: 8px; border: 1px solid var(--border); border-radius: 0; box-shadow: none; }
+.guest-app .booking-list .booking-card > img,
+.guest-app .booking-card-placeholder { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; background: var(--cream); }
+.guest-app .booking-card-body { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 14px 10px 12px; }
+.guest-app .booking-card-body h3 { font-family: var(--font-heading); font-size: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 4px 0 10px; }
+.guest-app .booking-card-body p { font-size: 13px; line-height: 1.6; margin: 3px 0; }
+.guest-app .booking-card-total { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; font-size: 13px; }
+.guest-app .booking-card-total strong { font-size: 17px; color: var(--green); }
+.guest-app .booking-card-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 16px; }
+.guest-app .booking-card-actions .btn { margin: 0; background: transparent; color: var(--green); border: 1px solid var(--green); border-radius: 0; padding: 8px 12px; min-height: 36px; font-size: 12px; }
+.guest-app .booking-card-actions .btn:hover { background: var(--color-green-light); }
+@media (max-width: 1000px) { .guest-app .booking-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+@media (max-width: 600px) { .guest-app .booking-list { grid-template-columns: minmax(0, 1fr); gap: 24px; } }

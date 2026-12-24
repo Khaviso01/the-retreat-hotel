@@ -6,19 +6,22 @@ import { Status } from '../shared/Shared';
 export function BookingCard({ booking, room }: { booking: Booking; room?: Room }) {
   return (
     <article className="booking-card">
-      <img src={room?.image} alt="Reserved room" />
-      <div>
+      {room?.image ? <img src={room.image} alt={room.name} /> : <div className="booking-card-placeholder" aria-hidden="true" />}
+      <div className="booking-card-body">
         <h3>{room?.name || 'Room'}</h3>
         <p>
           {booking.checkIn} → {booking.checkOut}
         </p>
         <p>
-          {booking.guests} guests • {money(booking.total)}
+          {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'}
         </p>
+        <div className="booking-card-total"><span>Total</span><strong>{money(booking.total)}</strong></div>
+        <div className="booking-card-actions">
         <Status value={booking.status} />
         <Link className="btn outline small" to={'/bookings/' + booking.id}>
           View Details
         </Link>
+        </div>
       </div>
     </article>
   );
