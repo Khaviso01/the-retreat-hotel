@@ -98,7 +98,7 @@ router.post('/', async (req, res) => {
     //  If the booking is already confirmed and paid, respond with a 200 OK status to acknowledge the webhook.
     if (
       booking.paymentStatus === PaymentStatus.SUCCESS &&
-      booking.status === BookingStatus.CONFIRMED
+      booking.status !== BookingStatus.CANCELLED
     ) {
       res.sendStatus(200);
       return;
@@ -128,7 +128,6 @@ router.post('/', async (req, res) => {
         },
         data: {
           paymentStatus: PaymentStatus.SUCCESS,
-          status: BookingStatus.CONFIRMED,
           paidAt: new Date(payment.paid_at!)
         }
       });
@@ -138,9 +137,9 @@ router.post('/', async (req, res) => {
         await tx.notification.create({
           data: {
             userId: booking.userId,
-            title: 'Booking confirmed',
+            title: 'Payment successful',
             message:
-              `Payment received. Booking ${booking.id} is confirmed.`,
+              `Payment received. Booking ${booking.id} is awaiting administrator approval.`,
             read: false
           }
         });

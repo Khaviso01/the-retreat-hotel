@@ -11,6 +11,7 @@ export function BookingsTable({
   users,
   usersLoaded,
   onCancel,
+  onApprove,
   onVerify,
   busyId,
 }: {
@@ -18,6 +19,7 @@ export function BookingsTable({
   rooms: Room[];
   users: User[];
   usersLoaded: boolean;
+  onApprove: (b: Booking) => void;
   onCancel: (b: Booking) => void;
   onVerify: (b: Booking) => void;
   busyId: string | null;
@@ -60,7 +62,7 @@ export function BookingsTable({
               
 <td>
   <div className="table-actions">
-    {b.status === 'pending' && (
+    {b.status === 'pending' && b.paymentStatus !== 'success' && (
       <button
         className="table-action"
         disabled={busyId !== null}
@@ -71,6 +73,11 @@ export function BookingsTable({
       </button>
     )}
 
+    {b.status === 'pending' && b.paymentStatus === 'success' && (
+      <button className="table-action" disabled={busyId !== null} onClick={() => onApprove(b)}>
+        <CheckCircle size={17} /> Approve Booking
+      </button>
+    )}
     {b.status !== 'cancelled' && (
       <button
         className="table-action red"

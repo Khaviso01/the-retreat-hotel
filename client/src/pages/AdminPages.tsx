@@ -228,13 +228,13 @@ export function AdminBookings() {
 
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  // Verify the stored transaction on the server; never approve manually.
+  // Verify payment independently of reservation approval.
   const verify = async (b: Booking) => {
     if (busyId) return;
     setBusyId(b.id);
     try {
       await send('/payments/verify', 'POST', { bookingId: b.id });
-      toast('Payment verified. Booking confirmed.');
+      toast('Payment verified. Booking is ready for approval.');
     } catch (err) {
       toast(err instanceof Error ? err.message : 'Payment verification failed.');
     } finally {
@@ -243,7 +243,19 @@ export function AdminBookings() {
     }
   };
 
-  const cancel = (b: Booking) => confirm(`Cancel booking ${b.id}?`, async () => {
+  const approve = (b: Booking) => confirm(`Approve booking ${b.id}?`, async () => {
+    if (busyId) return;
+    setBusyId(b.id);
+    try {
+      await send('/bookings/' + b.id, 'PATCH', { status: 'confirmed' });
+      toast('Booking approved.');
+      await reload();
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Approval failed.');
+    } finally { setBusyId(null); }
+  });
+
+  const cancel = (b: Booking) => confirm(`Cancel booking ${b.id}?${b.paymentStatus === 'success' ? ' Payment refunds must be handled separately.' : ''}`, async () => {
     try {
       await send('/bookings/' + b.id, 'PATCH', { status: 'cancelled' });
       toast('Booking cancelled.');
@@ -257,7 +269,7 @@ export function AdminBookings() {
     <AdminLayout>
       <PageTitle
         title="Manage Bookings"
-        subtitle="Verify payments and manage guest reservations"
+        subtitle="Verify payments, approve and manage guest reservations"
       />
 
       <div className="panel">
@@ -268,6 +280,7 @@ export function AdminBookings() {
             users={users ?? []}
             usersLoaded={!!users}
             onCancel={cancel}
+            onApprove={approve}
             onVerify={verify}
             busyId={busyId}
           />

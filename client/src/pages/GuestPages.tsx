@@ -522,8 +522,8 @@ export function Confirmation() {
         <div className="payment-result-content">
           <header className="payment-result-heading">
             {successful && <CheckCircle size={48} strokeWidth={1.5} aria-hidden="true" />}
-            <h1>{cancelled ? 'Booking Cancelled' : successful ? 'Booking Confirmed!' : 'Booking Pending'}</h1>
-            <p>{cancelled ? 'This reservation has been cancelled.' : successful ? 'Your payment was successful and your reservation is confirmed.' : 'Your reservation is awaiting payment or confirmation.'}</p>
+            <h1>{cancelled ? 'Booking Cancelled' : successful ? 'Booking Confirmed!' : paid ? 'Payment Successful!' : 'Booking Pending'}</h1>
+            <p>{cancelled ? 'This reservation has been cancelled.' : successful ? 'Your payment was successful and your reservation is confirmed.' : paid ? 'Your payment was successful. Your reservation is awaiting administrator approval.' : 'Your reservation is awaiting payment.'}</p>
           </header>
           <dl className="payment-result-summary">
             <div><dt>Booking reference</dt><dd>{booking.id}</dd></div>
@@ -534,7 +534,7 @@ export function Confirmation() {
               <div><dt>Booking status</dt><dd>{booking.status.toUpperCase()}</dd></div>
               <div><dt>Payment status</dt><dd>{(booking.paymentStatus || 'pending').toUpperCase()}</dd></div>
             </>}
-            <div className="payment-result-total"><dt>{successful ? 'Total paid' : 'Total'}</dt><dd>{money(booking.total)}</dd></div>
+            <div className="payment-result-total"><dt>{paid ? 'Total paid' : 'Total'}</dt><dd>{money(booking.total)}</dd></div>
           </dl>
           <div className="payment-result-actions">
             <button className="btn" onClick={() => navigate('/bookings')}>View My Bookings</button>

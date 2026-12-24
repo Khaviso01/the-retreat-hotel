@@ -186,12 +186,12 @@ router.post(
 
     if (
       booking.paymentStatus === PaymentStatus.SUCCESS &&
-      booking.status === BookingStatus.CONFIRMED
+      booking.status !== BookingStatus.CANCELLED
     ) {
       res.json({
         success: true,
         bookingId: booking.id,
-        status: 'confirmed',
+        status: booking.status.toLowerCase(),
         paymentStatus: 'success'
       });
       return;
@@ -256,7 +256,6 @@ router.post(
         },
         data: {
           paymentStatus: PaymentStatus.SUCCESS,
-          status: BookingStatus.CONFIRMED,
           paidAt: new Date(payment.paid_at!)
         }
       });
@@ -268,7 +267,7 @@ router.post(
             userId: booking.userId,
             title: 'Payment successful',
             message:
-              `Payment received. Booking ${booking.id} is confirmed.`,
+              `Payment received. Booking ${booking.id} is awaiting administrator approval.`,
             read: false
           }
         });
@@ -285,7 +284,7 @@ router.post(
 
       if (
         latest?.paymentStatus !== PaymentStatus.SUCCESS ||
-        latest.status !== BookingStatus.CONFIRMED
+        latest.status === BookingStatus.CANCELLED
       ) {
         res.status(409).json({
           error:
@@ -299,7 +298,7 @@ router.post(
     res.json({
       success: true,
       bookingId: booking.id,
-      status: 'confirmed',
+      status: 'pending',
       paymentStatus: 'success'
     });
   })

@@ -314,13 +314,6 @@ router.patch(
   requireAuth,
   asyncRoute(async (req, res) => {
     const { status } = statusSchema.parse(req.body);
-    if (status === 'confirmed') {
-  res.status(403).json({
-    error: 'Bookings are confirmed only after verified payment.',
-  });
-  return;
-}
-
     if (
       req.auth!.role !== 'admin' &&
       status !== 'cancelled'
@@ -345,11 +338,18 @@ router.patch(
         return null;
       }
 
-      // Update only when the current status still matches.
+      if (booking.status === BookingStatus.CANCELLED || status === 'pending') {
+        throw new BookingCancellationError('This status transition is not allowed.');
+      }
+      if (status === 'confirmed' && (booking.status !== BookingStatus.PENDING || booking.paymentStatus !== PaymentStatus.SUCCESS)) {
+        throw new BookingCancellationError('Only pending reservations with verified payment can be approved.');
+      }
+      // Update only when the current status and payment still match.
       const result = await tx.booking.updateMany({
         where: {
           id: booking.id,
-          status: booking.status
+          status: booking.status,
+          paymentStatus: booking.paymentStatus
         },
         data: {
           status: toBookingStatus(status)
@@ -365,7 +365,7 @@ router.patch(
       await tx.notification.create({
         data: {
           userId: booking.userId,
-          title: 'Booking updated',
+          title: status === 'confirmed' ? 'Booking confirmed' : 'Booking cancelled',
           message: `${booking.id} is now ${status}.`,
           read: false
         }
@@ -395,6 +395,10 @@ router.use(
     res: Response,
     _next: NextFunction
   ) => {
+    if (error instanceof BookingCancellationError) {
+      res.status(error.statusCode).json({ error: error.message });
+      return;
+    }
     if (error instanceof ZodError) {
       res.status(400).json({
         error: 'Invalid booking information.',
