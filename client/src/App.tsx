@@ -30,8 +30,6 @@ import {
   AdminUsers,
   AdminReviews,
   AdminNotifications,
-  AdminReports,
-  AdminSettings,
 } from './pages/AdminPages';
 import PaymentCallback from './pages/PaymentCallback';
 import GoogleCallback from './pages/GoogleCallback';
@@ -166,22 +164,9 @@ export default function App() {
               </AdminOnly>
             }
           />
-          <Route
-            path="/admin/reports"
-            element={
-              <AdminOnly>
-                <AdminReports />
-              </AdminOnly>
-            }
-          />
-          <Route
-            path="/admin/settings"
-            element={
-              <AdminOnly>
-                <AdminSettings />
-              </AdminOnly>
-            }
-          />
+          {/* Redirect old admin bookmarks to their replacement pages. */}
+          <Route path="/admin/reports" element={<AdminOnly><Navigate to="/admin" replace /></AdminOnly>} />
+          <Route path="/admin/settings" element={<AdminOnly><Navigate to="/admin/profile" replace /></AdminOnly>} />
 
           <Route
             path="/admin/profile"

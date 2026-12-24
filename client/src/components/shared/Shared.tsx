@@ -8,12 +8,10 @@ import {
   House,
   LogOut,
   Menu,
-  Settings,
   Users,
   Building2,
   Bell,
   Star,
-  ClipboardList,
   ShieldCheck,
   UserRound,
   LogIn,
@@ -45,8 +43,6 @@ const adminLinks = [
   ['/admin/users', 'Users', Users],
   ['/admin/reviews', 'Reviews', Star],
   ['/admin/notifications', 'Notifications', Bell],
-  ['/admin/reports', 'Reports', ClipboardList],
-  ['/admin/settings', 'Settings', Settings],
 ] as const;
 
 export function AdminSidebar() {

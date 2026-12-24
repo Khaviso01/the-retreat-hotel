@@ -35,7 +35,6 @@ import { UsersTable } from '../components/admin/AdminUsers';
 import { NotificationComposer } from '../components/admin/AdminNotifications';
 import { RevenueChart } from '../components/admin/Reports';
 import { AdminFeedback } from '../components/admin/AdminReviews';
-import { SettingsPanel } from '../components/admin/Settings';
 
 // Admin layout is protected by both client routing and server role checks.
 export function AdminLayout({
@@ -797,44 +796,6 @@ export function AdminNotifications() {
             );
           }}
         />
-      </div>
-    </AdminLayout>
-  );
-}
-
-// Display booking statistics and revenue analytics.
-export function AdminReports() {
-  const { data: stats } = useAdminData<Stats>('/admin/stats');
-  const { data: bookings } =
-    useAdminData<Booking[]>('/bookings');
-
-  return (
-    <AdminLayout>
-      <PageTitle
-        title="Reports & Analytics"
-        subtitle="Business performance overview"
-      />
-
-      {stats && <StatsCards stats={stats} />}
-
-      <div className="panel">
-        <RevenueChart bookings={bookings || []} />
-      </div>
-    </AdminLayout>
-  );
-}
-
-// Display the administration settings interface.
-export function AdminSettings() {
-  return (
-    <AdminLayout>
-      <PageTitle
-        title="Settings"
-        subtitle="Administration preferences"
-      />
-
-      <div className="panel">
-        <SettingsPanel />
       </div>
     </AdminLayout>
   );

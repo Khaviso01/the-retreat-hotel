@@ -846,3 +846,12 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .admin-profile-page .admin-profile-fields { grid-template-columns: minmax(0,1fr); }
   .admin-profile-page .admin-profile-security-row { align-items: flex-start; }
 }
+
+/* Compact dashboard metrics without changing the shared card styles. */
+.admin-main .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+.admin-main .stats-grid .stat { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; column-gap: 12px; row-gap: 5px; padding: 14px; min-height: 88px; box-sizing: border-box; }
+.admin-main .stats-grid .stat svg { grid-row: 1 / 3; width: 36px; height: 36px; padding: 8px; box-sizing: border-box; }
+.admin-main .stats-grid .stat p { margin: 0; font-size: 12px; align-self: end; }
+.admin-main .stats-grid .stat strong { font-size: 23px; line-height: 1.2; align-self: start; }
+@media (max-width: 1100px) { .admin-main .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .admin-main .stats-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -18,7 +18,7 @@ export function RevenueChart({ bookings }: { bookings: Booking[] }) {
   return <div className="report-chart revenue-chart">
     <h3>Monthly Revenue</h3>
     <div className="revenue-caption">Confirmed bookings · Last 12 months</div>
-    <div className="revenue-tooltip" aria-live="polite">{selected ? <><span>{selected.fullLabel} · {selected.count} bookings</span><strong>{money(selected.revenue)}</strong></> : <span>Hover or select a month to view revenue</span>}</div>
+    <div className="revenue-tooltip" style={selected ? undefined : { visibility: 'hidden' }} aria-live="polite">{selected ? <><span>{selected.fullLabel} · {selected.count} bookings</span><strong>{money(selected.revenue)}</strong></> : null}</div>
     <div className="revenue-scroll"><div className="revenue-bars" onMouseLeave={() => setActive(null)}>
       {months.map(m => <button type="button" key={m.key} className={`revenue-column ${active === m.key ? 'is-active' : ''}`} aria-label={`${m.fullLabel}: ${money(m.revenue)}, ${m.count} confirmed bookings`} onMouseEnter={() => setActive(m.key)} onFocus={() => setActive(m.key)} onBlur={() => setActive(null)} onClick={() => setActive(m.key)}>
         <div className="revenue-track"><span style={{ height: `${m.revenue ? Math.max(2, m.revenue / max * 100) : 0}%` }} /></div><small>{m.label}</small>
