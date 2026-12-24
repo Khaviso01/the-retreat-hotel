@@ -57,7 +57,10 @@ export function GuestFooter() {
 
       <div className="footer-copy">
         <span>© {new Date().getFullYear()} The Retreat Hotels &amp; Suites. All rights reserved.</span>
-        <span>South Africa</span>
+        <div className="footer-copy-links">
+          <span>South Africa</span>
+          <Link to="/admin">Administrator Access</Link>
+        </div>
       </div>
     </footer>
   );

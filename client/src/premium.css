@@ -877,3 +877,7 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .guest-app .review-list { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 18px; }
 @media (max-width: 900px) { .guest-app .review-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .guest-app .review-list { grid-template-columns: 1fr; } .guest-app .guest-review-card { padding: 20px; min-height: 200px; } }
+
+.footer-copy-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+.footer-copy-links a { color: inherit; text-decoration: none; }
+.footer-copy-links a:hover, .footer-copy-links a:focus-visible { text-decoration: underline; }
