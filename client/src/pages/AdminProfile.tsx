@@ -5,7 +5,6 @@ import {
   ShieldCheck,
   CalendarDays,
   Mail,
-  Save,
   Eye,
   EyeOff
 } from 'lucide-react';
@@ -195,7 +194,6 @@ export default function AdminProfile() {
         <div className="admin-profile-container">
           <header className="admin-profile-heading">
             <div>
-              <span className="admin-profile-eyebrow">ACCOUNT SETTINGS</span>
               <h1>My Profile</h1>
               <p>Manage your personal information and account security.</p>
             </div>
@@ -269,7 +267,6 @@ export default function AdminProfile() {
                       className="admin-profile-primary"
                       disabled={saving || name.trim() === profile.name}
                     >
-                      <Save size={17} />
                       {saving ? 'Saving...' : 'Save Changes'}
                     </button>
                   </div>
@@ -347,6 +344,7 @@ export default function AdminProfile() {
                                   ? 'current-password'
                                   : 'new-password'
                               }
+                              placeholder={`Enter ${label.toLowerCase()}`}
                               required
                             />
                           </div>
