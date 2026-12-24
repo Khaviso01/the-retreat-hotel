@@ -13,7 +13,7 @@ type Ctx = {
   googleLogin: (code: string) => Promise<User>;
   logout: () => void;
   toast: (message: string) => void;
-  confirm: (message: string, action: () => void | Promise<void>) => void;
+  confirm: (message: string, action: () => void | Promise<void>, options?: { title: string; confirmLabel: string }) => void;
 };
 
 const Context = createContext<Ctx | null>(null);
@@ -34,6 +34,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [notice, setNotice] = useState('');
   const [dialog, setDialog] = useState<{
     message: string;
+    options?: { title: string; confirmLabel: string };
     action: () => void | Promise<void>;
   } | null>(null);
 
@@ -86,8 +87,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     window.setTimeout(() => setNotice(''), 4200);
   };
 
-  const confirm = (message: string, action: () => void | Promise<void>) =>
-    setDialog({ message, action });
+  const confirm = (message: string, action: () => void | Promise<void>, options?: { title: string; confirmLabel: string }) =>
+    setDialog({ message, action, options });
 
   return (
     <Context.Provider
@@ -110,13 +111,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
         </div>
       )}
       {dialog && (
-        <div className="overlay" role="dialog" aria-modal="true">
+        <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message" onKeyDown={(event) => { if (event.key === 'Escape') setDialog(null); }}>
           <div className="dialog">
-            <div className="dialog-icon">!</div>
-            <h2>Confirm action</h2>
-            <p>{dialog.message}</p>
+            <div className="dialog-heading">
+              <h2 id="confirm-title">{dialog.options?.title ?? 'Confirm action'}</h2>
+              <button type="button" className="dialog-close" aria-label="Close confirmation" onClick={() => setDialog(null)}>×</button>
+            </div>
+            <p id="confirm-message">{dialog.message}</p>
             <div className="actions">
-              <button className="btn outline" onClick={() => setDialog(null)}>
+              <button className="btn outline" autoFocus onClick={() => setDialog(null)}>
                 Cancel
               </button>
               <button
@@ -131,7 +134,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
                   }
                 }}
               >
-                Confirm
+                {dialog.options?.confirmLabel ?? 'Confirm'}
               </button>
             </div>
           </div>

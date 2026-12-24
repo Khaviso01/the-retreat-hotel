@@ -391,3 +391,75 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .guest-app .branch-body .btn { align-self: flex-start; margin-top: auto; border: 1px solid var(--green); border-radius: 0; padding: 8px 12px; min-height: 36px; font-size: 12px; }
 @media (max-width: 1000px) { .guest-app .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 @media (max-width: 600px) { .guest-app .branch-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+
+/* Compact shared confirmation dialog for guest and administrator actions. */
+.overlay { background: rgba(20, 24, 21, .48); }
+.overlay .dialog { width: min(360px, 100%); box-sizing: border-box; padding: 22px; border-radius: 12px; text-align: left; box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+.dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.overlay .dialog h2 { margin: 0; font-family: var(--font-heading); font-size: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; }
+.dialog-close { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border: 0; background: transparent; color: #666; font-size: 24px; cursor: pointer; border-radius: 6px; }
+.dialog-close:hover { background: #f0f2ee; }
+.overlay .dialog p { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: #565d57; }
+.overlay .dialog .actions { display: flex; gap: 10px; margin-top: 20px; justify-content: stretch; }
+.overlay .dialog .actions .btn { flex: 1; min-height: 40px; padding: 8px 12px; font-size: 13px; border-radius: 6px; }
+.overlay .dialog .btn.danger { background: #b83239; color: white; }
+.overlay .dialog .btn.danger:hover { background: #9f2930; }
+
+
+/* Match room listings to the editorial hotel cards on the homepage. */
+.guest-app .room-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: stretch; }
+.guest-app .room-card { display: flex; flex-direction: column; gap: 0; min-width: 0; height: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 0; background: #fff; box-shadow: none; }
+.guest-app .room-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+.guest-app .room-card > div { padding: 14px 10px 12px; gap: 8px; flex: 1; }
+.guest-app .room-card h3 { font-family: var(--font-heading); font-size: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 4px 0; }
+.guest-app .room-card p { font-size: 13px; line-height: 1.6; }
+.guest-app .room-card strong { margin-top: auto; padding-top: 8px; }
+.guest-app .room-card .btn { align-self: flex-start; background: transparent; color: var(--green); border: 1px solid var(--green); border-radius: 0; padding: 8px 12px; min-height: 36px; font-size: 12px; }
+.guest-app .room-card .btn:not(:disabled):hover { background: var(--color-green-light); }
+.guest-app .room-card .btn:disabled { opacity: .5; cursor: not-allowed; }
+.guest-app .search-result-room { display: flex; flex-direction: column; min-width: 0; margin: 0; }
+.guest-app .search-result-room .room-card { flex: 1; height: auto; }
+.guest-app .search-result-branch { flex-wrap: wrap; }
+
+/* Carry the uppercase Jost hierarchy into individual branch pages. */
+.guest-app .hotel-header h1,
+.guest-app .hotel-content h2,
+.guest-app .hotel-content h3,
+.guest-app #rooms > h2 { font-family: var(--font-heading); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.guest-app .hotel-content h3 { font-size: 15px; }
+.guest-app .hotel-content .details-aside h3 { margin-top: 0; }
+.guest-app .hotel-content .details-aside,
+.guest-app .hotel-content .location-card { border-radius: 0; box-shadow: none; }
+.guest-app .gallery { border-radius: 0; }
+.guest-app #rooms { scroll-margin-top: calc(var(--nav-height) + 20px); }
+@media (max-width: 1000px) { .guest-app .room-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+@media (max-width: 600px) { .guest-app .room-list { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+/* Checkout: compact editorial panels and a clear reservation cost hierarchy. */
+.guest-app .guest-checkout .page-heading { margin-bottom: 24px; }
+.guest-app .guest-checkout .page-heading h1 { font-size: clamp(23px, 2.5vw, 32px); line-height: 1.25; }
+.guest-app .guest-checkout .page-heading p { font-size: 14px; }
+.guest-app .checkout-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 24px; }
+.guest-app .checkout-grid > .panel,
+.guest-app .checkout-grid > .summary { min-width: 0; padding: clamp(18px, 2.3vw, 28px); border-radius: 0; box-shadow: none; background: #fff; }
+.guest-app .checkout-grid h2,
+.guest-app .checkout-grid h3 { font-family: var(--font-heading); font-size: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 22px; }
+.guest-app .checkout-grid .form-grid { gap: 16px; }
+.guest-app .checkout-grid .form-grid label { font-size: 13px; font-weight: 500; }
+.guest-app .checkout-grid .form-grid input { min-width: 0; min-height: 44px; padding: 10px 12px; border-radius: 4px; background: var(--cream); font-family: var(--font-primary); font-size: 14px; font-weight: 400; }
+.guest-app .checkout-grid .panel > .btn { margin-top: 24px; min-height: 44px; border-radius: 4px; font-size: 13px; }
+.guest-app .checkout-grid .panel > .muted { margin: 14px 0 0; font-size: 12px; line-height: 1.65; }
+.guest-app .checkout-grid .summary { position: sticky; top: calc(var(--nav-height) + 20px); }
+.guest-app .checkout-grid .summary > .flex-between { gap: 12px; margin: 12px 0; font-size: 13px; align-items: baseline; }
+.guest-app .checkout-grid .summary > .flex-between > :last-child { text-align: right; overflow-wrap: anywhere; }
+.guest-app .checkout-grid .summary hr { margin: 18px 0; }
+.guest-app .checkout-grid .summary > .total { font-family: var(--font-heading); font-size: 18px; font-weight: 600; margin-bottom: 0; }
+.guest-app .checkout-grid .summary > .total strong { font-size: 23px; color: var(--green); }
+@media (max-width: 800px) {
+  .guest-app .checkout-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .guest-app .checkout-grid .summary { position: static; }
+}
+@media (max-width: 480px) {
+  .guest-app .checkout-grid .form-grid { grid-template-columns: minmax(0, 1fr); }
+}

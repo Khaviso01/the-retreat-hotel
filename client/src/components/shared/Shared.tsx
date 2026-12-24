@@ -72,7 +72,8 @@ export function AdminSidebar() {
         logout();
         setOpen(false);
         navigate('/signed-out');
-      }
+      },
+      { title: 'Sign out', confirmLabel: 'Sign out' }
     );
   };
 

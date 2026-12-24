@@ -488,7 +488,7 @@ export function Checkout() {
 
   return (
     <Wrap>
-      <main className="container section">
+      <main className="container section guest-checkout">
         <PageTitle
           title="Complete Your Booking"
           subtitle="Review your stay and proceed to secure payment"
@@ -785,7 +785,7 @@ export function Profile() {
     confirm('Are you sure you want to sign out?', () => {
       logout();
       navigate('/signed-out');
-    });
+    }, { title: 'Sign out', confirmLabel: 'Sign out' });
   };
 
   return (
