@@ -881,3 +881,31 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .footer-copy-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
 .footer-copy-links a { color: inherit; text-decoration: none; }
 .footer-copy-links a:hover, .footer-copy-links a:focus-visible { text-decoration: underline; }
+
+/* Editorial photo gallery and accessible full-screen viewer. */
+.retreat-gallery { position:relative; display:grid; grid-template-columns:2fr 1fr 1fr; grid-template-rows:repeat(2,minmax(0,1fr)); gap:6px; height:clamp(240px,38vw,490px); }
+.retreat-gallery-tile,.retreat-room-photo { position:relative; display:block; padding:0; border:0; background:#e4e8df; overflow:hidden; cursor:zoom-in; min-width:0; min-height:0; }
+.retreat-gallery-tile:first-child { grid-row:span 2; }
+.retreat-gallery-1 { grid-template-columns:1fr; }
+.retreat-gallery-2,.retreat-gallery-3 { grid-template-columns:2fr 1fr; }
+.retreat-gallery-2 .retreat-gallery-tile:nth-child(2) { grid-row:span 2; }
+.retreat-gallery-4 .retreat-gallery-tile:nth-child(2) { grid-column:span 2; }
+.retreat-gallery-tile img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .25s ease; }
+.retreat-gallery-tile:hover img,.retreat-room-photo:hover img { transform:scale(1.025); }
+.retreat-gallery-all,.retreat-room-photo span { position:absolute; right:12px; bottom:12px; background:#fff; color:#242424; padding:9px 12px; border:0; font-size:12px; }
+.retreat-gallery-all { display:flex; align-items:center; gap:7px; cursor:pointer; }
+.retreat-room-photo { width:100%; }
+.retreat-photo-viewer { position:fixed; inset:0; margin:0; width:100%; height:100%; max-width:none; max-height:none; box-sizing:border-box; padding:20px; border:0; background:#191919; color:white; z-index:9999; }
+.retreat-photo-viewer[open] { display:flex; flex-direction:column; gap:12px; }
+.retreat-photo-viewer::backdrop { background:#191919; }
+.retreat-viewer-top { display:flex; justify-content:space-between; align-items:center; font-family:Jost,sans-serif; text-transform:uppercase; letter-spacing:.08em; }
+.retreat-photo-viewer button { display:grid; place-items:center; color:white; background:transparent; border:1px solid #777; padding:8px; cursor:pointer; flex-shrink:0; }
+.retreat-viewer-stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; gap:12px; }
+.retreat-viewer-stage img { min-width:0; max-width:calc(100% - 100px); max-height:100%; object-fit:contain; }
+.retreat-viewer-count { text-align:center; font-size:13px; }
+.retreat-viewer-thumbs { display:flex; gap:8px; overflow-x:auto; justify-content:safe center; }
+.retreat-viewer-thumbs button { padding:2px; opacity:.6; }
+.retreat-viewer-thumbs button[aria-pressed=true] { border-color:white; opacity:1; }
+.retreat-viewer-thumbs img { width:70px; height:48px; object-fit:cover; }
+@media(max-width:600px) { .retreat-gallery { height:270px; grid-template-columns:2fr 1fr; } .retreat-gallery-1 { grid-template-columns:1fr; } .retreat-gallery-tile:nth-child(n+4) { display:none; } .retreat-gallery-4 .retreat-gallery-tile:nth-child(2) { grid-column:auto; } .retreat-photo-viewer { padding:12px; } .retreat-viewer-stage { gap:5px; } }
+@media(prefers-reduced-motion:reduce) { .retreat-gallery-tile img { transition:none; } }
