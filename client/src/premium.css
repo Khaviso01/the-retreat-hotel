@@ -719,3 +719,39 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .password-recovery-page .auth-card > svg { align-self: center; color: var(--green); }
 .password-recovery-page .password-requirements { margin: 0; padding: 0; }
 .password-recovery-page :is(a, button, input):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+/* Compact administration surfaces and shared data tables. */
+.admin-main .page-heading h1 { font-size: clamp(22px,2.4vw,28px); font-weight: 600; text-transform: uppercase; letter-spacing: .055em; }
+.admin-main .page-heading { padding-bottom: 16px; }
+.admin-main :is(h2,h3) { font-family: var(--font-heading); text-transform: uppercase; letter-spacing: .055em; font-size: 16px; font-weight: 600; }
+.admin-main .panel { border-radius: 0; box-shadow: none; padding: 20px; }
+.admin-main .panel:has(> .table-wrap), .admin-main .panel:has(> .admin-search) { background: transparent; border: 0; padding: 0; }
+.admin-main .table-wrap { border-radius: 0; }
+.admin-main .table-wrap th { font-family: var(--font-heading); text-transform: uppercase; letter-spacing: .045em; font-size: 11px; padding: 12px 10px; background: #e7ede3; }
+.admin-main .table-wrap td { padding: 10px; font-size: 12px; }
+.admin-main .table-name { font-weight: 600; }
+.admin-main .table-name img { width: 48px; height: 38px; border-radius: 0; }
+.admin-main .table-action { min-width: 32px; min-height: 32px; padding: 6px; }
+.admin-main .table-action:hover { background: #edf1eb; }
+.admin-main .status { font-size: 11px; }
+.admin-main .admin-search { min-height: 40px; padding: 7px 12px; border-radius: 0; margin-bottom: 16px; }
+.admin-main .admin-search input { font-size: 13px; min-width: 0; background: transparent; }
+.admin-main .btn { border-radius: 0; font-size: 12px; min-height: 38px; padding: 9px 15px; }
+.admin-main .stat { border-radius: 0; box-shadow: none; padding: 18px; }
+.admin-main .admin-dashboard-grid { grid-template-columns: minmax(0,1fr); }
+.admin-main .recent-bookings-table { margin: 14px 0; }
+.admin-main .recent-bookings-table table { min-width: 480px; }
+.recent-reference { display: block; color: var(--muted); font-size: 10px; margin-top: 4px; }
+.revenue-chart { padding: 0; }
+.revenue-caption { font-size: 12px; color: var(--muted); }
+.revenue-tooltip { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 42px; margin: 12px 0; padding: 8px 12px; background: #edf1eb; font-size: 12px; color: var(--green); }
+.revenue-tooltip strong { font-size: 15px; white-space: nowrap; }
+.revenue-scroll { overflow-x: auto; }
+.revenue-bars { display: grid; grid-template-columns: repeat(12,minmax(38px,1fr)); gap: 8px; min-width: 540px; }
+.revenue-column { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px; border: 0; background: transparent; cursor: pointer; color: var(--muted); }
+.revenue-track { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 160px; background: #f3f5f0; border-bottom: 1px solid var(--border); }
+.revenue-track span { display: block; width: 70%; max-width: 44px; background: var(--green); }
+.revenue-column.is-active .revenue-track { background: #e5ece0; }
+.revenue-column.is-active .revenue-track span { background: #b58a28; }
+.revenue-column small { font-size: 10px; white-space: nowrap; }
+.revenue-column:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }

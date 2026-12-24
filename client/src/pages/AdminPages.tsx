@@ -21,6 +21,7 @@ import {
   PageTitle,
   Loading,
   Empty,
+  Status,
 } from '../components/shared/Shared';
 
 import { StatsCards } from '../components/admin/Dashboard';
@@ -73,6 +74,8 @@ function useAdminData<T>(path: string) {
 export function AdminDashboard() {
   const { data: stats } = useAdminData<Stats>('/admin/stats');
   const { data: bookings } = useAdminData<Booking[]>('/bookings');
+  const { data: users } = useAdminData<User[]>('/admin/users');
+  const { data: rooms } = useAdminData<Room[]>('/rooms');
 
   return (
     <AdminLayout>
@@ -91,12 +94,14 @@ export function AdminDashboard() {
         <div className="panel">
           <h3>Recent Bookings</h3>
 
-          {bookings?.slice(0, 5).map(b => (
-            <p className="flex-between" key={b.id}>
-              <span>{b.id}</span>
-              <strong>{money(b.total)}</strong>
-            </p>
-          ))}
+          <div className="table-wrap recent-bookings-table">
+            <table><thead><tr><th>Customer</th><th>Room / reference</th><th>Total</th><th>Status</th></tr></thead>
+              <tbody>{bookings?.slice(0, 5).map(b => <tr key={b.id}>
+                <td>{users?.find(u => u.id === b.userId)?.name || (users ? 'Unknown customer' : 'Name unavailable')}</td>
+                <td>{rooms?.find(r => r.id === b.roomId)?.name || '—'}<small className="recent-reference">{b.id}</small></td>
+                <td>{money(b.total)}</td><td><Status value={b.status} /></td>
+              </tr>)}</tbody></table>
+          </div>
 
           <Link to="/admin/bookings">
             View All Bookings

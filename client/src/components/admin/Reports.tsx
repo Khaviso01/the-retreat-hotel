@@ -1,74 +1,29 @@
-import { type Booking } from '../../lib/api';
+import { useState } from 'react';
+import { money, type Booking } from '../../lib/api';
 
-// Group bookings by creation month over the last 12 months and scale the chart bars by count.
-export function RevenueChart({
-  bookings
-}: {
-  bookings: Booking[];
-}) {
-  // Get the current month and year.
+// Match the dashboard revenue definition: confirmed bookings by creation month.
+export function RevenueChart({ bookings }: { bookings: Booking[] }) {
+  const [active, setActive] = useState<string | null>(null);
   const today = new Date();
-
-  // Generate the last 12 months dynamically.
   const months = Array.from({ length: 12 }, (_, index) => {
-    const date = new Date(
-      today.getFullYear(),
-      today.getMonth() - (11 - index),
-      1
-    );
-
-    const year = date.getFullYear();
-    const month = date.getMonth();
-
-    // Count bookings created during this month.
-    const count = bookings.filter((booking) => {
-      const bookingDate = new Date(booking.createdAt);
-
-      return (
-        !Number.isNaN(bookingDate.getTime()) &&
-        bookingDate.getFullYear() === year &&
-        bookingDate.getMonth() === month
-      );
-    }).length;
-
-    return {
-      key: `${year}-${month}`,
-      label: date.toLocaleDateString('en-ZA', {
-        month: 'short',
-        year: '2-digit'
-      }),
-      count
-    };
+    const date = new Date(today.getFullYear(), today.getMonth() - (11 - index), 1);
+    const matching = bookings.filter(b => {
+      const created = new Date(b.createdAt);
+      return b.status === 'confirmed' && created.getFullYear() === date.getFullYear() && created.getMonth() === date.getMonth();
+    });
+    return { key: `${date.getFullYear()}-${date.getMonth()}`, label: date.toLocaleDateString('en-ZA', { month: 'short', year: '2-digit' }), fullLabel: date.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' }), revenue: matching.reduce((sum, b) => sum + b.total, 0), count: matching.length };
   });
-
-const max = Math.max(
-    1,
-    ...months.map((month) => month.count)
-  );
-
-  return (
-    <div className="report-chart">
-      <h3>Bookings by Month (Last 12 Months)</h3>
-
-      <div className="bars">
-        {months.map((month) => (
-          <div key={month.key}>
-            <span
-              title={`${month.label}: ${month.count} bookings`}
-              style={{
-                height:
-                  month.count === 0
-                    ? '0px'
-                    : `${Math.max(8, (month.count / max) * 180)}px`
-              }}
-            />
-
-            <small>{month.label}</small>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+  const max = Math.max(1, ...months.map(m => m.revenue));
+  const selected = months.find(m => m.key === active);
+  return <div className="report-chart revenue-chart">
+    <h3>Monthly Revenue</h3>
+    <div className="revenue-caption">Confirmed bookings · Last 12 months</div>
+    <div className="revenue-tooltip" aria-live="polite">{selected ? <><span>{selected.fullLabel} · {selected.count} bookings</span><strong>{money(selected.revenue)}</strong></> : <span>Hover or select a month to view revenue</span>}</div>
+    <div className="revenue-scroll"><div className="revenue-bars" onMouseLeave={() => setActive(null)}>
+      {months.map(m => <button type="button" key={m.key} className={`revenue-column ${active === m.key ? 'is-active' : ''}`} aria-label={`${m.fullLabel}: ${money(m.revenue)}, ${m.count} confirmed bookings`} onMouseEnter={() => setActive(m.key)} onFocus={() => setActive(m.key)} onBlur={() => setActive(null)} onClick={() => setActive(m.key)}>
+        <div className="revenue-track"><span style={{ height: `${m.revenue ? Math.max(2, m.revenue / max * 100) : 0}%` }} /></div><small>{m.label}</small>
+      </button>)}
+    </div></div>
+  </div>;
 }
-
 export { RevenueChart as Reports };
