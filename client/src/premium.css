@@ -463,3 +463,15 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 480px) {
   .guest-app .checkout-grid .form-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Match reservation details to the editorial hotel cards. */
+.guest-app .booking-detail { width: 100%; max-width: 520px; padding: 8px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 0; background: #fff; box-shadow: none; }
+.guest-app .booking-detail > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; margin: 0; }
+.guest-app .booking-detail-body { padding: 14px 10px 12px; }
+.guest-app .booking-detail-body > .flex-between { gap: 12px; margin-bottom: 14px; }
+.guest-app .booking-detail-body h2 { font-family: var(--font-heading); font-size: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 4px 0; }
+.guest-app .booking-detail-body p { font-size: 13px; line-height: 1.6; margin: 8px 0; overflow-wrap: anywhere; }
+.guest-app .booking-detail-body h3 { font-family: var(--font-heading); font-size: 16px; font-weight: 600; margin: 16px 0; padding-top: 12px; border-top: 1px solid var(--border); }
+.guest-app .booking-detail-body .btn.danger { background: transparent; color: #b83239; border: 1px solid #b83239; border-radius: 0; padding: 8px 12px; min-height: 36px; font-size: 12px; }
+.guest-app .booking-detail-body .btn.danger:hover { background: #fff0f0; color: #9f2930; }

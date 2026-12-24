@@ -665,42 +665,44 @@ export function BookingDetails() {
         ) : (
           <div className="panel booking-detail">
             {room && <img src={room.image} alt={room.name} />}
-            <div className="flex-between">
-              <h2>{room?.name || 'Your Room'}</h2>
-              <Status value={b.status} />
+            <div className="booking-detail-body">
+              <div className="flex-between">
+                <h2>{room?.name || 'Your Room'}</h2>
+                <Status value={b.status} />
+              </div>
+              <p>
+                Booking Reference: <strong>{b.id}</strong>
+              </p>
+              <p>
+                Check-in: <strong>{b.checkIn}</strong>
+              </p>
+              <p>
+                Check-out: <strong>{b.checkOut}</strong>
+              </p>
+              <p>
+                Guests: <strong>{b.guests}</strong>
+              </p>
+              <h3>Total: {money(b.total)}</h3>
+              {b.status !== 'cancelled' && (
+                <button
+                  className="btn danger"
+                  onClick={() =>
+                    confirm(
+                      'Cancel this reservation? This cannot be undone.',
+                      async () => {
+                        await send('/bookings/' + b.id, 'PATCH', {
+                          status: 'cancelled',
+                        });
+                        toast('Booking cancelled.');
+                        reload();
+                      }
+                    )
+                  }
+                >
+                  Cancel Booking
+                </button>
+              )}
             </div>
-            <p>
-              Booking Reference: <strong>{b.id}</strong>
-            </p>
-            <p>
-              Check-in: <strong>{b.checkIn}</strong>
-            </p>
-            <p>
-              Check-out: <strong>{b.checkOut}</strong>
-            </p>
-            <p>
-              Guests: <strong>{b.guests}</strong>
-            </p>
-            <h3>Total: {money(b.total)}</h3>
-            {b.status !== 'cancelled' && (
-              <button
-                className="btn danger"
-                onClick={() =>
-                  confirm(
-                    'Cancel this reservation? This cannot be undone.',
-                    async () => {
-                      await send('/bookings/' + b.id, 'PATCH', {
-                        status: 'cancelled',
-                      });
-                      toast('Booking cancelled.');
-                      reload();
-                    }
-                  )
-                }
-              >
-                Cancel Booking
-              </button>
-            )}
           </div>
         )}
       </main>
