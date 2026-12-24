@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { type Branch } from '../../lib/api';
 
-// Admin component 7: branch editing form.
+// Edit branch details, amenities, policies, and cancellation settings before saving.
 export function BranchForm({
   branch,
   onSave,

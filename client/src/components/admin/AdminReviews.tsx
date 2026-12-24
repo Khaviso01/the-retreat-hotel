@@ -2,7 +2,7 @@ import {
   CheckCircle,
 } from 'lucide-react';
 
-// Admin component 11: confirmation and feedback panel.
+// Show feedback messages with a confirmation indicator.
 export function AdminFeedback({ message }: { message: string }) {
   return (
     <div className="admin-feedback">
@@ -12,5 +12,4 @@ export function AdminFeedback({ message }: { message: string }) {
   );
 }
 
-// Also exported under the component file's name.
 export { AdminFeedback as AdminReviews };

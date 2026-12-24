@@ -3,7 +3,7 @@ import {
 } from 'lucide-react';
 import { type Notice } from '../../lib/api';
 
-// Guest component 10: individual notification.
+// Display a notification with its timestamp and an action to mark unread messages as read.
 export function NotificationCard({
   notice,
   onRead,

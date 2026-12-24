@@ -8,7 +8,6 @@ import {
 } from '../lib/api';
 import { useApp } from '../context/AppContext';
 import {
-  BottomNav,
   PageTitle,
   Empty,
   Loading,
@@ -65,7 +64,6 @@ function Wrap({ children }: { children: React.ReactNode }) {
     <div className="guest-app">
       <GuestNav />
       {children}
-      <BottomNav />
       <GuestFooter />
     </div>
   );
@@ -92,7 +90,6 @@ export function Home() {
       <section className="container section">
         <div className="section-heading">
           <div>
-            <span className="eyebrow green">DISCOVER THE RETREAT</span>
             <h2>Our beautiful branches</h2>
           </div>
           <Link to="/branches">View all branches →</Link>
@@ -103,12 +100,12 @@ export function Home() {
           ))}
         </div>
       </section>
-      <section className="container promo">
-        <h2>Unforgettable stays across South Africa.</h2>
-        <p>Comfort, discovery and thoughtful hospitality — all in one place.</p>
-        <Link className="btn" to="/branches">
-          Explore Our Hotels
-        </Link>
+      <section className="promo">
+        {/* Keep the editorial introduction aligned with the page grid. */}
+        <div className="container">
+          <h2>Unforgettable stays across South Africa.</h2>
+          <p>Comfort, discovery and thoughtful hospitality — all in one place.</p>
+        </div>
       </section>
 
 
@@ -116,7 +113,6 @@ export function Home() {
       <section className="container section home-reviews">
         <div className="section-heading">
           <div>
-            <span className="eyebrow green">GUEST EXPERIENCES</span>
             <h2>What Our Guests Say</h2>
           </div>
 
@@ -607,6 +603,15 @@ export function Confirmation() {
   );
 }
 
+// Return directly to the account dashboard, regardless of browser history.
+function BackToProfile() {
+  return (
+    <Link className="profile-back" to="/profile">
+      <ArrowLeft size={17} aria-hidden="true" /> Back to Profile
+    </Link>
+  );
+}
+
 // Guest Bookings List Page View
 export function Bookings() {
   const { user } = useApp();
@@ -615,7 +620,8 @@ export function Bookings() {
 
   return (
     <Wrap>
-      <main className="container section">
+      <main className="container section guest-account-page">
+        <BackToProfile />
         <PageTitle
           title="Booking History"
           subtitle="Your upcoming and previous reservations"
@@ -710,7 +716,8 @@ export function Favourites() {
 
   return (
     <Wrap>
-      <main className="container section">
+      <main className="container section guest-account-page">
+        <BackToProfile />
         <PageTitle title="My Favourites" subtitle="Hotels you have saved" />
         {!user ? (
           <Empty message="Sign in to save your favourite hotels." />
@@ -734,7 +741,8 @@ export function Notifications() {
 
   return (
     <Wrap>
-      <main className="container section">
+      <main className="container section guest-account-page">
+        <BackToProfile />
         <PageTitle
           title="Notifications"
           subtitle="Your latest booking updates"
@@ -1091,7 +1099,8 @@ export function Reviews() {
 
   return (
     <Wrap>
-      <main className="container section">
+      <main className="container section guest-account-page">
+        <BackToProfile />
         <PageTitle title="Guest Reviews" subtitle="Share your experience" />
         <div className="panel">
           <h2>Write a Review</h2>

@@ -1,6 +1,6 @@
 import { type Branch } from '../../lib/api';
 
-// Admin component 6: branch cards.
+// Display branch photographs and addresses with access to the branch editor.
 export function BranchManager({
   branches,
   onEdit,
@@ -29,5 +29,4 @@ export function BranchManager({
   );
 }
 
-// Also exported under the component file's name.
 export { BranchManager as AdminBranches };

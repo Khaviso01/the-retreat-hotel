@@ -5,7 +5,7 @@ import {
 import { send } from '../../lib/api';
 import { useApp } from '../../context/AppContext';
 
-// Guest component 3: toggle favourite via authenticated API.
+// Require sign-in before adding or removing a branch from favourites through the API.
 export function FavouriteButton({ branchId }: { branchId: string }) {
   const { user, toast } = useApp();
   const [active, setActive] = useState(false);
@@ -26,7 +26,8 @@ export function FavouriteButton({ branchId }: { branchId: string }) {
 
   return (
     <button
-      aria-label="Toggle favourite"
+      aria-label={active ? "Remove favourite" : "Add favourite"}
+      aria-pressed={active}
       className={'heart-btn ' + (active ? 'liked' : '')}
       onClick={click}
     >

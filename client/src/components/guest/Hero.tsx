@@ -1,11 +1,11 @@
-// Landing-page hero banner shown at the top of the home page.
+// Introduce the hotel brand over immersive photography.
 export function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" aria-labelledby="home-hero-title">
       <div className="hero-shade">
-        <span className="eyebrow">THE RETREAT HOTELS & SUITES</span>
-        <h1>Find your perfect stay.</h1>
-        <p>Relax. Explore. Belong. Discover exceptional stays across South Africa.</p>
+        <span className="hero-welcome">Welcome to</span>
+        <h1 id="home-hero-title">The Retreat</h1>
+        <span className="hero-subtitle">Hotels &amp; Suites</span>
       </div>
     </section>
   );

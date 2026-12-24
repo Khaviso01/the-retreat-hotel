@@ -5,7 +5,7 @@ import {
 import { money, type Room, type Branch } from '../../lib/api';
 import { Status } from '../shared/Shared';
 
-// Admin component 3: rooms table with edit and delete controls.
+// List room inventory with branch, capacity, nightly rate, availability, and edit or delete actions.
 export function RoomsTable({
   rooms,
   branches,
@@ -71,5 +71,4 @@ export function RoomsTable({
   );
 }
 
-// Also exported under the component file's name.
 export { RoomsTable as AdminRooms };

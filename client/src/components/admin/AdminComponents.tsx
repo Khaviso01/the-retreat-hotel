@@ -18,7 +18,7 @@ import {
 import { money, type Stats, type Room, type Branch, type Booking, type User } from '../../lib/api';
 import { Status } from '../shared/Shared';
 
-// Admin component 1: KPI summary cards.
+// Summarize booking volume, revenue, inventory, users, and occupancy in dashboard cards.
 export function StatsCards({ stats }: { stats: Stats }) {
   const cards = [
     ['Total Bookings', stats.bookings, CalendarDays],
@@ -42,7 +42,7 @@ export function StatsCards({ stats }: { stats: Stats }) {
   );
 }
 
-// Admin component 2: search bar.
+// Provide a controlled search input for filtering administration records.
 export function AdminSearch({
   value,
   onChange,
@@ -64,7 +64,7 @@ export function AdminSearch({
   );
 }
 
-// Admin component 3: rooms table with edit and delete controls.
+// List room inventory with branch, capacity, nightly rate, availability, and edit or delete actions.
 export function RoomsTable({
   rooms,
   branches,
@@ -130,7 +130,7 @@ export function RoomsTable({
   );
 }
 
-// Admin component 4: fully editable add/edit room form.
+// Collect room details for creation or editing and submit them through the supplied save handler.
 export function RoomForm({
   branches,
   initial,
@@ -268,7 +268,7 @@ export function RoomForm({
   );
 }
 
-// Admin component 5: booking management table.
+// Present guest reservations with booking details and status management controls.
 export function BookingsTable({
   bookings,
   rooms,
@@ -339,7 +339,7 @@ export function BookingsTable({
   );
 }
 
-// Admin component 6: branch cards.
+// Display branch photographs and addresses with access to the branch editor.
 export function BranchManager({
   branches,
   onEdit,
@@ -368,7 +368,7 @@ export function BranchManager({
   );
 }
 
-// Admin component 7: branch editing form.
+// Edit branch details, amenities, policies, and cancellation settings before saving.
 export function BranchForm({
   branch,
   onSave,
@@ -536,7 +536,7 @@ const removeAmenity = (amenity: string) => {
   );
 }
 
-// Admin component 8: user management list.
+// List registered accounts with their email addresses and access roles.
 export function UsersTable({ users }: { users: User[] }) {
   return (
     <div className="table-wrap">
@@ -564,7 +564,7 @@ export function UsersTable({ users }: { users: User[] }) {
   );
 }
 
-// Admin component 9: notification composer.
+// Compose a guest announcement and clear the form after the send handler completes.
 export function NotificationComposer({
   onSend,
 }: {
@@ -609,9 +609,7 @@ export function NotificationComposer({
   );
 }
 
-// Admin component 10: simple accessible report bars.
-
-// Admin component 10: dynamic monthly booking chart.
+// Group bookings by creation month over the last 12 months and scale the chart bars by count.
 export function RevenueChart({
   bookings
 }: {
@@ -683,7 +681,7 @@ const max = Math.max(
 }
 
 
-// Admin component 11: confirmation and feedback panel.
+// Show feedback messages with a confirmation indicator.
 export function AdminFeedback({ message }: { message: string }) {
   return (
     <div className="admin-feedback">
@@ -693,7 +691,7 @@ export function AdminFeedback({ message }: { message: string }) {
   );
 }
 
-// Admin component 12: settings summary.
+// Summarize currency, role-based access, and room management settings.
 export function SettingsPanel() {
   return (
     <div className="settings-panel">

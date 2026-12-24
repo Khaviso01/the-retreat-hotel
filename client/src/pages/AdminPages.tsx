@@ -382,8 +382,7 @@ export function AdminBranches() {
 
 
 
-// Display registered guest and administrator accounts.
-// Manage registered users and their access roles.
+// Manage registered guest and administrator accounts, including their access roles.
 export function AdminUsers() {
   const { data: users, reload } =
     useAdminData<User[]>('/admin/users');

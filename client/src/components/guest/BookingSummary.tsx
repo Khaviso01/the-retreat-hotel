@@ -1,6 +1,6 @@
 import { money, type Room } from '../../lib/api';
 
-// Guest component 7: booking summary before checkout.
+// Summarize stay dates, guest count, nightly charges, and the service fee before checkout.
 export function BookingSummary({
   room,
   checkIn,

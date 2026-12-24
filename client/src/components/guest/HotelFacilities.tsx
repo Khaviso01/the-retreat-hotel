@@ -5,7 +5,7 @@ import {
   Dumbbell,
 } from 'lucide-react';
 
-// Guest component 5: hotel amenities.
+// Present hotel amenities with accompanying icons.
 export function Amenities({ items }: { items: string[] }) {
   const icons = [Wifi, Waves, Coffee, Dumbbell];
   return (
@@ -23,5 +23,4 @@ export function Amenities({ items }: { items: string[] }) {
   );
 }
 
-// Also exported under the component file's name.
 export { Amenities as HotelFacilities };

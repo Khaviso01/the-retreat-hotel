@@ -95,12 +95,13 @@ export default function App() {
           <Route path="/branches/:id" element={<HotelDetails />} />
           <Route path="/checkout/:id" element={<Checkout />} />
           <Route path="/confirmation/:id" element={<Confirmation />} />
-          <Route path="/bookings" element={<Bookings />} />
-          <Route path="/bookings/:id" element={<BookingDetails />} />
-          <Route path="/favourites" element={<Favourites />} />
-          <Route path="/notifications" element={<Notifications />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route path="/bookings" element={<GuestOnly><Bookings /></GuestOnly>} />
+          <Route path="/bookings/:id" element={<GuestOnly><BookingDetails /></GuestOnly>} />
+          <Route path="/favourites" element={<GuestOnly><Favourites /></GuestOnly>} />
+          <Route path="/notifications" element={<GuestOnly><Notifications /></GuestOnly>} />
+          <Route path="/profile" element={<GuestOnly><Profile /></GuestOnly>} />
           <Route path="/login" element={<Login />} />
+          <Route path="/auth/google/callback" element={<GoogleCallback />} />
           <Route path="/signed-out" element={<AuthSuccess signedOut />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/payment/callback" element={<PaymentCallback />} />

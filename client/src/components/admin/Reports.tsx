@@ -1,6 +1,6 @@
 import { type Booking } from '../../lib/api';
 
-// Admin component 10: dynamic monthly booking chart.
+// Group bookings by creation month over the last 12 months and scale the chart bars by count.
 export function RevenueChart({
   bookings
 }: {
@@ -71,5 +71,4 @@ const max = Math.max(
   );
 }
 
-// Also exported under the component file's name.
 export { RevenueChart as Reports };

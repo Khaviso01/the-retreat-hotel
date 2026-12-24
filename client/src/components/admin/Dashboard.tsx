@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { money, type Stats } from '../../lib/api';
 
-// Admin component 1: KPI summary cards.
+// Summarize booking volume, revenue, inventory, users, and occupancy in dashboard cards.
 export function StatsCards({ stats }: { stats: Stats }) {
   const cards = [
     ['Total Bookings', stats.bookings, CalendarDays],
@@ -32,5 +32,4 @@ export function StatsCards({ stats }: { stats: Stats }) {
   );
 }
 
-// Also exported under the component file's name.
 export { StatsCards as Dashboard };

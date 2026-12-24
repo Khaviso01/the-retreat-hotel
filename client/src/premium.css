@@ -1,0 +1,379 @@
+/* The Retreat — editorial hospitality and operational clarity.
+   Botanical palette with existing business logic unchanged. */
+:root {
+  --font-primary: 'Geist', 'DM Sans', Arial, sans-serif;
+  --font-heading: 'Jost', 'Geist', sans-serif;
+  --container-width: 1240px;
+  --nav-height: 76px;
+  --guest-charcoal: #242424;
+  --shadow: 0 16px 48px rgba(62, 101, 74, .09);
+  --shadow-card: 0 5px 20px rgba(62, 101, 74, .045);
+}
+body { font-size: 15px; line-height: 1.5; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+:where(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.container { width: min(var(--container-width), calc(100% - 64px)); }
+.section { padding-block: 56px; }
+.guest-app h1, .guest-app h2 { font-family: var(--font-heading); font-weight: 500; letter-spacing: -.015em; line-height: 1.16; }
+.guest-app h3 { letter-spacing: .015em; }
+.guest-nav { height: var(--nav-height); padding-inline: max(32px, calc((100vw - var(--container-width))/2)); border-bottom: 1px solid var(--border); box-shadow: none; }
+.guest-nav .brand { flex-shrink: 0; }
+.guest-nav .brand img { width: 132px; max-height: 58px; object-fit: contain; }
+.nav-links { gap: clamp(12px, 2vw, 32px); }
+.nav-links a { font-size: 13px; gap: 7px; min-height: 44px; position: relative; }
+.btn { min-height: 44px; border-radius: 8px; font-weight: 600; letter-spacing: -.01em; transition: background .18s, transform .18s; }
+.btn.small { min-height: 38px; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.hero { height: clamp(460px, 47vw, 650px); background-color: var(--green); background-position: center 52%; }
+.hero-shade { max-width: var(--container-width); padding: clamp(76px, 10vw, 145px) 0 100px; width: calc(100% - 64px); }
+.hero h1 { font-size: clamp(36px, 4.5vw, 58px); max-width: 780px; font-weight: 500; line-height: 1.04; margin: 20px 0; }
+.hero p { font-size: 16px; max-width: 440px; color: var(--color-admin-link); }
+.eyebrow { font-size: 11px; letter-spacing: .16em; font-weight: 600; }
+.home-search { margin-top: -72px; padding: 28px 32px; border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
+.home-search h2 { font-size: 27px; margin-bottom: 24px; }
+.search-widget { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 16px; }
+.search-widget label > span { font-size: 12px; font-weight: 600; color: var(--color-text-secondary); }
+.search-widget input, .search-widget select { height: 48px; border-radius: 8px; background: var(--cream); }
+.search-widget .btn { height: 48px; }
+.search-widget [role=alert] { grid-column: 1/-1; color: var(--red); margin: 0; }
+.section-heading { margin-bottom: 28px; }
+.section-heading h2 { font-size: clamp(24px, 2.6vw, 32px); margin: 8px 0 0; }
+.section-heading > a { white-space: nowrap; border-bottom: 1px solid var(--teal); padding-bottom: 4px; }
+.branch-grid { gap: 24px; }
+.branch-card { background: transparent; border: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; min-width: 0; }
+.branch-card > a { display: block; overflow: hidden; border-radius: 12px; }
+.branch-card img { height: auto; aspect-ratio: 4/3; transition: transform .35s ease; }
+.branch-card:hover img { transform: scale(1.035); }
+.branch-body { padding: 14px 0 0; display: flex; flex-direction: column; flex: 1; }
+.branch-body h3 { font-family: var(--font-heading); font-size: 22px; font-weight: 500; margin: 10px 0 7px; }
+.branch-body p { font-size: 13px; min-height: 42px; margin-bottom: 12px; }
+.branch-body p svg { flex-shrink: 0; margin-top: 3px; }
+.branch-body .btn { align-self: flex-start; margin-top: auto; background: transparent; color: var(--green); border: 1px solid var(--border); }
+.branch-body .btn:hover { background: var(--color-green-light); }
+.heart-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--color-white); }
+/* Full-width editorial introduction with centred, readable copy. */
+.promo { width: 100%; background: var(--guest-charcoal); color: #fff; padding: clamp(64px, 10vw, 144px) 0; margin: 12px 0 20px; border-radius: 0; text-align: center; }
+.home-review-card { border-radius: 12px; box-shadow: none; }
+.home-review-text { font-size: 15px; }
+/* Guest footer: grouped navigation, live destinations and a quiet legal row. */
+.footer { background: var(--guest-charcoal); color: var(--color-white); padding: 56px max(24px,calc((100vw - var(--container-width))/2)) 28px; text-align: left; font-size: 14px; }
+.footer-inner { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; padding-bottom: 40px; }
+.footer .footer-brand, .footer-links h2, .footer-destinations summary { font-family: var(--font-heading); font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: .025em; color: var(--color-white); margin: 0 0 16px; }
+.footer-intro p { max-width: 260px; margin: 0; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.footer-links h2 { margin-bottom: 8px; }
+.footer a:hover { color: var(--color-white); text-decoration: underline; text-underline-offset: 4px; }
+.footer :where(a, button, summary):focus-visible { outline: 2px solid var(--color-white); outline-offset: 4px; }
+.footer-destinations { border-block: 1px solid rgba(255,255,255,.4); }
+.footer-destinations summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; margin: 0; padding: 24px 0; }
+.footer-destinations summary::-webkit-details-marker { display: none; }
+.footer-destinations[open] summary svg { transform: rotate(180deg); }
+.footer-destination-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px 24px; padding-bottom: 24px; }
+.footer-destination-list p { margin: 0; grid-column: 1/-1; }
+.footer-destination-list button { grid-column: 1/-1; justify-self: start; background: transparent; border: 0; color: inherit; padding: 0; text-decoration: underline; }
+.footer-copy { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 24px; font-size: 12px; }
+.page-heading { margin-bottom: 30px; }
+.page-heading p { color: var(--color-text-secondary); }
+.gallery { border-radius: 16px; gap: 8px; }
+.hotel-header h1 { font-size: clamp(28px,3vw,38px); }
+.room-list { gap: 18px; }
+.room-card { border-radius: 12px; box-shadow: none; overflow: hidden; }
+.room-card h3 { font-family: var(--font-heading); font-size: 22px; font-weight: 500; }
+.room-card strong, .summary .total { font-variant-numeric: tabular-nums; }
+.panel, .summary, .details-aside, .booking-card, .notification { border-radius: 12px; box-shadow: none; }
+.form-grid input, .form-grid select, .form-grid textarea, .auth-card input, .admin-user-form input, .admin-user-form select { min-height: 46px; border-radius: 8px; }
+.form-grid label, .auth-card label { font-size: 13px; }
+.auth-page { padding-block: 60px; }
+.auth-card { width: min(470px,100%); padding: 36px; border-radius: 16px; }
+.auth-tabs { background: var(--color-green-light); padding: 4px; gap: 4px; border-radius: 9px; }
+.auth-tabs button { background: transparent; border: 0; border-radius: 6px; color: var(--color-text-secondary); }
+.auth-tabs button.active { background: white; color: var(--green); box-shadow: var(--shadow-card); }
+.guest-profile-hero, .admin-profile-hero { border-radius: 14px; }
+.guest-profile-quick-card, .guest-profile-settings, .admin-profile-card { border-radius: 12px; box-shadow: none; }
+.empty { background: transparent; border: 1px solid var(--border); padding: 48px 24px; }
+.loading { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 48px 20px; }
+.loading::before { content: ''; width: 23px; height: 23px; border: 2px solid var(--border); border-top-color: var(--teal); border-radius: 50%; animation: retreat-spin .8s linear infinite; }
+@keyframes retreat-spin { to { transform: rotate(360deg); } }
+.toast { border-left-width: 1px; border-radius: 10px; font-weight: 500; }
+.dialog { border-radius: 16px; }
+/* Administration uses the same brand with a more compact, functional hierarchy. */
+.admin-layout { background: var(--color-admin-bg); }
+.admin-sidebar { background: var(--green); padding: 24px 16px 18px; }
+.admin-sidebar .brand img { width: 148px; max-height: 72px; object-fit: contain; margin-inline: auto; }
+.admin-sidebar-nav { gap: 3px; }
+.admin-sidebar-nav a { font-family: var(--font-heading); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; min-height: 44px; font-size: 12px; padding: 11px 13px; border-radius: 7px; }
+.admin-sidebar-nav a.active { background: var(--color-admin-hover); font-weight: 600; }
+.admin-sidebar-nav a:focus-visible, .admin-sidebar button:focus-visible { outline-color: white; }
+.admin-main { padding: 36px clamp(24px,3vw,48px); }
+.admin-main h1, .admin-main h2, .admin-main h3 { font-family: var(--font-heading); letter-spacing: -.015em; }
+.admin-main .page-heading h1 { font-size: 32px; font-weight: 500; margin-bottom: 6px; }
+.admin-main .page-heading { padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+.stats-grid { gap: 16px; margin: 24px 0; }
+.stat { padding: 22px; border-radius: 12px; min-width: 0; }
+.stat svg { width: 38px; height: 38px; padding: 9px; background: var(--color-green-light); border-radius: 9px; }
+.stat p { font-size: 13px; margin: 14px 0 6px; color: var(--color-text-secondary); }
+.stat strong { font-size: clamp(22px,2.2vw,32px); font-weight: 600; letter-spacing: -.05em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.admin-dashboard-grid { gap: 16px; }
+.admin-main .panel { padding: 24px; min-width: 0; }
+.admin-search { background: white; min-height: 46px; border-radius: 8px; }
+.admin-search:focus-within { outline: 2px solid var(--teal); outline-offset: 2px; }
+.table-wrap { border: 1px solid var(--border); border-radius: 10px; background: white; }
+.table-wrap th { background: var(--color-green-light); font-size: 12px; font-weight: 600; }
+.table-wrap td { font-size: 13px; font-variant-numeric: tabular-nums; }
+.table-wrap tbody tr:hover { background: var(--color-surface-hover); }
+.table-wrap tbody tr:last-child td { border-bottom: 0; }
+.table-action { min-width: 36px; min-height: 36px; }
+.admin-branch { border-radius: 12px; overflow: hidden; }
+.bars { overflow-x: auto; gap: 8px; }
+.bars > div { min-width: 29px; }
+.bars span { border-radius: 5px 5px 0 0; }
+.bars small { font-size: 10px; }
+@media (max-width: 1100px) { .search-widget { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 900px) { .nav-links a:not(.nav-account) span { display: none; } .nav-links { gap: 20px; } }
+@media (max-width: 768px) {
+  :root { --nav-height: 68px; }
+  .guest-nav { justify-content: space-between; padding-inline: 20px; }
+  .guest-nav .brand img { width: 112px; }
+  .nav-links { display: flex; }
+  .nav-links a:not(.nav-account) { display: none; }
+  .bottom-nav { display: flex; position: fixed; inset: auto 0 0; background: white; border-top: 1px solid var(--border); justify-content: space-around; z-index: 10; padding: 6px 4px max(8px,env(safe-area-inset-bottom)); }
+  .bottom-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; color: var(--color-text-secondary); min-height: 48px; min-width: 48px; }
+  .bottom-nav a svg { width: 20px; height: 20px; }
+  .bottom-nav a.active { color: var(--green); font-weight: 600; }
+  .guest-app { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .admin-sidebar { left: 0; z-index: 1000; transform: translateX(-100%); visibility: hidden; transition: transform .25s, visibility .25s; }
+  .admin-sidebar.open { transform: translateX(0); visibility: visible; box-shadow: none; }
+  .admin-sidebar-backdrop { position: fixed; inset: 0; z-index: 999; border: 0; background: rgba(0, 36, 34, .45); }
+  .mobile-menu { display: grid; place-items: center; position: fixed; top: 12px; right: 16px; z-index: 1001; width: 44px; height: 44px; background: var(--green); color: white; border: 0; border-radius: 8px; }
+  .admin-main { padding: 72px 20px 28px; }
+  .admin-main .page-heading h1 { font-size: 28px; }
+  .admin-main .panel { padding: 18px; }
+}
+@media (max-width: 700px) {
+  .container { width: calc(100% - 36px); }
+  .section { padding-block: 36px; }
+  .hero { height: 390px; }
+  .hero-shade { width: calc(100% - 40px); padding: 72px 0 65px; }
+  .hero h1 { font-size: clamp(32px,7vw,44px); }
+  .hero p { font-size: 14px; }
+  .home-search { padding: 20px; margin-top: -44px; }
+  .home-search h2 { font-size: 23px; }
+  .search-widget { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .search-widget label:nth-child(2), .search-widget label.compact, .search-widget .btn { grid-column: 1/-1; }
+  .search-widget input, .search-widget select { font-size: 16px; }
+  .section-heading { flex-wrap: wrap; gap: 12px; }
+  .branch-grid { grid-template-columns: 1fr; gap: 28px; }
+  .branch-card img { height: auto; aspect-ratio: 16/10; }
+  .branch-body p { min-height: 0; }
+  .auth-card { padding: 24px; }
+  .auth-page { padding: 30px 18px; }
+  .stat { padding: 16px; }
+  .stat strong { font-size: 22px; }
+  .footer { padding-top: 36px; }
+  .footer-inner { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 20px; padding-bottom: 28px; }
+  .footer-intro { grid-column: 1/-1; }
+  .footer-destination-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .footer-copy { flex-direction: column; }
+}
+@media (max-width: 370px) { .search-widget { grid-template-columns: 1fr; } .bottom-nav a { min-width: 42px; font-size: 9px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+/* Keep the overlapping search panel below the hero and sticky summaries below navigation. */
+.home-search { margin-top: -72px; }
+.summary, .details-aside { top: calc(var(--nav-height) + 20px); }
+.admin-sidebar-backdrop { display: none; }
+@media (max-width: 768px) { .admin-sidebar-backdrop { display: block; } }
+@media (max-width: 700px) { .home-search { margin-top: -44px; } .summary, .details-aside { top: auto; } }
+
+/* Apply the shared display typeface to headings in both portals, including standalone auth pages and dialogs. */
+:root :is(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -.015em;
+}
+/* Keep the heading typeface consistent in more specific heading layouts. */
+.guest-app :is(h1, h2, h3), .admin-main :is(h1, h2, h3),
+.admin-main .page-heading h1, .branch-body h3, .room-card h3,
+.auth-card > h1, .section-heading h2, .page-heading h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -.015em;
+}
+
+/* Text-first guest navigation with a single responsive menu. */
+.guest-nav { gap: 24px; z-index: 30; }
+.guest-nav .nav-links { display: flex; gap: clamp(16px, 2vw, 30px); }
+.guest-nav .nav-links a { font-family: var(--font-heading); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); text-decoration: none; }
+.guest-nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.guest-nav .guest-profile-button { font-family: var(--font-heading); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; padding-inline: 24px; }
+/* Equal outer columns keep navigation centred regardless of logo or button width. */
+@media (min-width: 1001px) {
+  .guest-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .guest-nav > .brand { justify-self: start; }
+  .guest-nav .nav-links { justify-self: center; margin: 0; }
+  .guest-nav-actions { justify-self: end; }
+}
+.guest-menu-toggle { display: none; }
+.guest-app { padding-bottom: 0; }
+@media (max-width: 1000px) {
+  .guest-nav { justify-content: space-between; gap: 12px; padding-inline: 20px; }
+  .guest-nav .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 12px 20px 20px; background: white; border-bottom: 1px solid var(--border); flex-direction: column; align-items: stretch; gap: 0; max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; box-shadow: var(--shadow-card); }
+  .guest-nav .nav-links.is-open { display: flex; }
+  .guest-nav .nav-links a { display: flex; justify-content: flex-start; min-height: 44px; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .guest-nav .nav-links a.active::after { display: none; }
+  .guest-nav .nav-links a.active { color: var(--mustard-ink); }
+  .guest-menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; background: transparent; color: var(--green); border: 0; cursor: pointer; }
+  .guest-nav .guest-profile-button { font-size: 13px; padding-inline: 16px; }
+}
+@media (max-width: 360px) {
+  .guest-nav { padding-inline: 12px; gap: 8px; }
+  .guest-nav-actions { gap: 4px; }
+  .guest-nav .guest-profile-button { padding-inline: 12px; }
+}
+
+/* Keep display headings compact without reducing body text readability. */
+.guest-app .page-heading h1, .auth-card h1 { font-size: clamp(26px, 3vw, 36px); }
+.guest-app .guest-profile-identity h2 { font-size: clamp(22px, 2.5vw, 28px); }
+.guest-app .guest-profile-section-heading h2 { font-size: 22px; }
+
+/* Warm navigation accents and readable text on botanical surfaces. */
+.guest-nav .nav-links a:is(:hover, :active, .active) { color: var(--mustard-ink); }
+.guest-profile-avatar { background: var(--sage-pale); }
+
+
+/* Frosted search surface: keep form controls and text opaque for readability. */
+.home-search {
+  background: rgba(248, 250, 246, .94);
+  border-color: rgba(255, 255, 255, .65);
+  box-shadow: 0 12px 36px rgba(36, 36, 36, .10);
+}
+@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  .home-search {
+    background: rgba(248, 250, 246, .78);
+    -webkit-backdrop-filter: blur(16px) saturate(115%);
+    backdrop-filter: blur(16px) saturate(115%);
+  }
+}
+.home-search h2 { color: #263b2b; }
+.home-search .search-widget label > span { color: #34463a; }
+.home-search .search-widget :is(input, select) {
+  background: #f8faf6;
+  color: #263b2b;
+  border-color: #c7d5c7;
+}
+.home-search .search-widget input::placeholder { color: #59665c; opacity: 1; }
+.home-search .search-widget :is(input, select):focus-visible {
+  outline: 2px solid #3e654a;
+  outline-offset: 2px;
+}
+
+/* Reserve the signature script typeface for the editorial introduction. */
+.guest-app .promo h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(40px, 6vw, 88px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-transform: none;
+  max-width: 100%;
+}
+
+/* Keep the heading and supporting copy centred across screen sizes. */
+.guest-app .promo h2 { color: #fff; margin: 0 auto 24px; }
+.guest-app .promo p { color: #fff; font-size: clamp(16px, 1.8vw, 23px); font-weight: 400; line-height: 1.65; max-width: 850px; margin: 0 auto; }
+
+/* Use colour alone for guest navigation states, without decorative underlines. */
+.guest-nav .nav-links a { border-bottom: 0; }
+.guest-nav .nav-links a::after { display: none; }
+
+/* Match compact navigation typography on guest account section and action labels. */
+.guest-app .guest-profile-dashboard .guest-profile-section-heading h2,
+.guest-app .guest-profile-dashboard .guest-profile-card-copy h3,
+.guest-app .guest-profile-dashboard .guest-profile-setting-copy strong {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+/* Keep section headings slightly larger than the account action labels. */
+.guest-app .guest-profile-dashboard .guest-profile-section-heading h2 {
+  font-size: 16px;
+}
+
+/* Extend the compact uppercase Jost treatment without changing heading sizes. */
+.guest-app .home-search h2,
+.guest-app .section-heading h2,
+.guest-app .branch-body h3,
+.guest-app .page-heading h1,
+.guest-app .footer h2,
+.guest-app .footer-destinations summary,
+.guest-app .guest-account-page .panel h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* Keep account return navigation consistent with the guest header. */
+.guest-app .profile-back {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 16px;
+  color: var(--green);
+  text-decoration: none;
+}
+.guest-app .profile-back:hover { color: #946300; }
+
+/* Centre the brand over the existing hotel photograph and keep search below the title. */
+.guest-app .hero {
+  height: auto;
+  min-height: clamp(440px, 76svh, 820px);
+  display: grid;
+  place-items: center;
+  background-image: linear-gradient(180deg, rgba(0,0,0,.24), rgba(0,0,0,.48) 52%, rgba(0,0,0,.28)), url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1920&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+.guest-app .hero-shade {
+  width: min(90%, 1000px);
+  padding: 64px 16px 112px;
+  margin: 0 auto;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0,0,0,.35);
+}
+.guest-app .hero-welcome, .guest-app .hero-subtitle {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(11px, 1.2vw, 15px);
+  font-weight: 400;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.guest-app .hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(38px, 7vw, 96px);
+  font-weight: 300;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  line-height: 1.12;
+  max-width: none;
+  margin: 14px auto;
+  color: #fff;
+}
+.guest-app .home-search { margin-top: -56px; }
+@media (max-width: 640px) {
+  .guest-app .hero { min-height: 480px; min-height: clamp(420px, 65svh, 560px); }
+  .guest-app .hero-shade { padding: 48px 8px 84px; }
+  .guest-app .hero h1 { letter-spacing: .08em; }
+  .guest-app .home-search { margin-top: -28px; }
+}

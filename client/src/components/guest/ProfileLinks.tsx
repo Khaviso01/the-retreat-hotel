@@ -7,7 +7,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 
-// Guest component 11: profile shortcut list.
+// Link guests to bookings, favourites, notifications, and hotel branches.
 export function ProfileLinks() {
   const links = [
     {

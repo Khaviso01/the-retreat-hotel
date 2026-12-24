@@ -2,7 +2,7 @@ import {
   Settings,
 } from 'lucide-react';
 
-// Admin component 12: settings summary.
+// Summarize currency, role-based access, and room management settings.
 export function SettingsPanel() {
   return (
     <div className="settings-panel">
@@ -20,5 +20,4 @@ export function SettingsPanel() {
   );
 }
 
-// Also exported under the component file's name.
 export { SettingsPanel as Settings };

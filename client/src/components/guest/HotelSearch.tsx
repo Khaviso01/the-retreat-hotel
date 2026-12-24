@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { type Branch } from '../../lib/api';
 
-// Guest component 1: city, hotel, date, and guest search form.
+// Collect destination, stay dates, and guest count for hotel searches.
 export function SearchWidget({ branches }: { branches: Branch[] }) {
   const navigate = useNavigate();
 
@@ -200,5 +200,4 @@ export function SearchWidget({ branches }: { branches: Branch[] }) {
   );
 }
 
-// Also exported under the component file's name.
 export { SearchWidget as HotelSearch };

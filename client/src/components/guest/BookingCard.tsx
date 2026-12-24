@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { money, type Room, type Booking } from '../../lib/api';
 import { Status } from '../shared/Shared';
 
-// Guest component 9: booking list item.
+// Summarize a reservation and link to its full booking details.
 export function BookingCard({ booking, room }: { booking: Booking; room?: Room }) {
   return (
     <article className="booking-card">

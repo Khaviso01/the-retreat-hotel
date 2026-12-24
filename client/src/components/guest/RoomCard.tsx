@@ -3,7 +3,7 @@ import {
 } from 'lucide-react';
 import { money, type Room } from '../../lib/api';
 
-// Guest component 4: selectable room card.
+// Display room capacity, nightly pricing, and availability; disable selection for unavailable rooms.
 export function RoomCard({ room, choose }: { room: Room; choose: (room: Room) => void }) {
   return (
     <article className="room-card">

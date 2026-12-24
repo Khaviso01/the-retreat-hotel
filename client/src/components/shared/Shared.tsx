@@ -90,6 +90,7 @@ export function AdminSidebar() {
         <Menu />
       </button>
 
+      {open && <button type="button" className="admin-sidebar-backdrop" aria-label="Close navigation" onClick={() => setOpen(false)} />}
       <aside className={'admin-sidebar ' + (open ? 'open' : '')}>
 
         {/* Sidebar header */}
@@ -201,7 +202,7 @@ export function Empty({ message }: { message: string }) {
 }
 
 export function Loading() {
-  return <div className="loading">Loading The Retreat...</div>;
+  return <div className="loading" role="status">Loading The Retreat...</div>;
 }
 
 export function Stars({ rating }: { rating: number }) {
@@ -228,9 +229,13 @@ export function Status({ value }: { value: string }) {
 export function BottomNav() {
   return (
     <nav className="bottom-nav">
-      <NavLink to="/">
+      <NavLink to="/" end>
         <House />
         Home
+      </NavLink>
+      <NavLink to="/branches">
+        <Building2 />
+        Explore
       </NavLink>
       <NavLink to="/bookings">
         <CalendarDays />
@@ -240,8 +245,12 @@ export function BottomNav() {
         <Heart />
         Favourites
       </NavLink>
+      <NavLink to="/notifications">
+        <Bell />
+        Alerts
+      </NavLink>
       <NavLink to="/profile">
-        <Users />
+        <UserRound />
         Profile
       </NavLink>
     </nav>

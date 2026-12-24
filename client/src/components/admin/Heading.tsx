@@ -2,7 +2,7 @@ import {
   Search,
 } from 'lucide-react';
 
-// Admin component 2: search bar.
+// Provide a controlled search input for filtering administration records.
 export function AdminSearch({
   value,
   onChange,
@@ -24,5 +24,4 @@ export function AdminSearch({
   );
 }
 
-// Also exported under the component file's name.
 export { AdminSearch as Heading };

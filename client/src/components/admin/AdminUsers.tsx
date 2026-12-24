@@ -1,7 +1,7 @@
 import { type User } from '../../lib/api';
 import { Status } from '../shared/Shared';
 
-// Admin component 8: user management list.
+// List registered accounts with their email addresses and access roles.
 export function UsersTable({ users }: { users: User[] }) {
   return (
     <div className="table-wrap">
@@ -29,5 +29,4 @@ export function UsersTable({ users }: { users: User[] }) {
   );
 }
 
-// Also exported under the component file's name.
 export { UsersTable as AdminUsers };

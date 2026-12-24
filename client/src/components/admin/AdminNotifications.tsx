@@ -3,7 +3,7 @@ import {
   Bell,
 } from 'lucide-react';
 
-// Admin component 9: notification composer.
+// Compose a guest announcement and clear the form after the send handler completes.
 export function NotificationComposer({
   onSend,
 }: {
@@ -48,5 +48,4 @@ export function NotificationComposer({
   );
 }
 
-// Also exported under the component file's name.
 export { NotificationComposer as AdminNotifications };

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { type Room, type Branch } from '../../lib/api';
 
-// Admin component 4: fully editable add/edit room form.
+// Collect room details for creation or editing and submit them through the supplied save handler.
 export function RoomForm({
   branches,
   initial,

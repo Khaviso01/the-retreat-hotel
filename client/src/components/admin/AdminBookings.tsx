@@ -4,7 +4,7 @@ import {
 import { money, type Room, type Booking } from '../../lib/api';
 import { Status } from '../shared/Shared';
 
-// Admin component 5: booking management table.
+// Present guest reservations with booking details and status management controls.
 export function BookingsTable({
   bookings,
   rooms,
@@ -75,5 +75,4 @@ export function BookingsTable({
   );
 }
 
-// Also exported under the component file's name.
 export { BookingsTable as AdminBookings };

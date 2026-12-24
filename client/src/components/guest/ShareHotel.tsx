@@ -4,7 +4,7 @@ import {
 import { type Branch } from '../../lib/api';
 import { useApp } from '../../context/AppContext';
 
-// Guest component 12: sharing button.
+// Copy the current hotel URL to the clipboard and report the result.
 export function ShareHotel({ branch }: { branch: Branch }) {
   const { toast } = useApp();
 

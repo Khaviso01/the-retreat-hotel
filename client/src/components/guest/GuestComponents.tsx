@@ -21,7 +21,7 @@ import { api, send, money, type Branch, type Room, type Booking, type Notice } f
 import { useApp } from '../../context/AppContext';
 import { Stars, Status } from '../shared/Shared';
 
-// Guest component 1: city, hotel, date, and guest search form.
+// Collect destination, stay dates, and guest count for hotel searches.
 
 export function SearchWidget({ branches }: { branches: Branch[] }) {
   const navigate = useNavigate();
@@ -217,7 +217,7 @@ export function SearchWidget({ branches }: { branches: Branch[] }) {
   );
 }
 
-// Guest component 2: photographic branch card.
+// Present branch photography and hotel details with navigation to the property.
 export function BranchCard({ branch }: { branch: Branch }) {
   const reviewCount = branch.reviewCount ?? 0;
 
@@ -274,7 +274,7 @@ export function BranchCard({ branch }: { branch: Branch }) {
 }
 
 
-// Guest component 3: toggle favourite via authenticated API.
+// Require sign-in before adding or removing a branch from favourites through the API.
 export function FavouriteButton({ branchId }: { branchId: string }) {
   const { user, toast } = useApp();
   const [active, setActive] = useState(false);
@@ -304,7 +304,7 @@ export function FavouriteButton({ branchId }: { branchId: string }) {
   );
 }
 
-// Guest component 4: selectable room card.
+// Display room capacity, nightly pricing, and availability; disable selection for unavailable rooms.
 export function RoomCard({ room, choose }: { room: Room; choose: (room: Room) => void }) {
   return (
     <article className="room-card">
@@ -331,7 +331,7 @@ export function RoomCard({ room, choose }: { room: Room; choose: (room: Room) =>
   );
 }
 
-// Guest component 5: hotel amenities.
+// Present hotel amenities with accompanying icons.
 export function Amenities({ items }: { items: string[] }) {
   const icons = [Wifi, Waves, Coffee, Dumbbell];
   return (
@@ -349,7 +349,7 @@ export function Amenities({ items }: { items: string[] }) {
   );
 }
 
-// Guest component 6: image gallery, with replaceable image URLs.
+// Combine the branch image with supporting room and pool photography.
 export function HotelGallery({ branch }: { branch: Branch }) {
   return (
     <div className="gallery">
@@ -366,7 +366,7 @@ export function HotelGallery({ branch }: { branch: Branch }) {
   );
 }
 
-// Guest component 7: booking summary before checkout.
+// Summarize stay dates, guest count, nightly charges, and the service fee before checkout.
 export function BookingSummary({
   room,
   checkIn,
@@ -422,7 +422,7 @@ export function BookingSummary({
   );
 }
 
-// Guest component 8: payment method selection (demo only).
+// Render demonstration payment options without collecting real payments.
 export function PaymentMethods({
   method,
   setMethod,
@@ -449,7 +449,7 @@ export function PaymentMethods({
   );
 }
 
-// Guest component 9: booking list item.
+// Summarize a reservation and link to its full booking details.
 export function BookingCard({ booking, room }: { booking: Booking; room?: Room }) {
   return (
     <article className="booking-card">
@@ -471,7 +471,7 @@ export function BookingCard({ booking, room }: { booking: Booking; room?: Room }
   );
 }
 
-// Guest component 10: individual notification.
+// Display a notification with its timestamp and an action to mark unread messages as read.
 export function NotificationCard({
   notice,
   onRead,
@@ -496,7 +496,7 @@ export function NotificationCard({
   );
 }
 
-// Guest component 11: profile shortcut list.
+// Link guests to bookings, favourites, notifications, and hotel branches.
 
 export function ProfileLinks() {
   const links = [
@@ -539,7 +539,7 @@ export function ProfileLinks() {
 }
 
 
-// Guest component 12: sharing button.
+// Copy the current hotel URL to the clipboard and report the result.
 export function ShareHotel({ branch }: { branch: Branch }) {
   const { toast } = useApp();
 

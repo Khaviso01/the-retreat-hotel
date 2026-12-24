@@ -1,4 +1,4 @@
-// Guest component 8: payment method selection (demo only).
+// Render demonstration payment options without collecting real payments.
 export function PaymentMethods({
   method,
   setMethod,

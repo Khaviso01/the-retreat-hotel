@@ -1,35 +1,44 @@
 /* The Retreat design system: dark forest green, cream backgrounds and clean cards. */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Great+Vibes&family=Jost:wght@400;500;600;700&display=swap');
 
 :root {
   /* Fonts */
   --font-primary: 'DM Sans', Arial, sans-serif;
-  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Jost', 'Geist', sans-serif;
 
   /* Main colours */
-  --green: #003e36;
-  --teal: #07584d;
-  --cream: #f8faf8;
+  --green: #3e654a;
+  --teal: #456d4e;
+  --cream: #f8faf6;
   --muted: #72817d;
-  --border: #e4eae6;
+  --border: #dce5d9;
   --red: #d93f43;
+
+  /* Botanical brand palette sampled from the greenery reference. */
+  --sage: #9fba91;
+  --sage-pale: #c7d5c7;
+  --botanical: #618d51;
+  --botanical-surface: #527942;
+  --mustard: #d59c1d;
+  --mustard-ink: #946300;
+  --muted-teal: #7faaa0;
 
   /* Additional colours */
   --color-white: #ffffff;
-  --color-text: #173e36;
-  --color-text-dark: #243f39;
-  --color-text-secondary: #52645e;
-  --color-nav-text: #4b5c57;
-  --color-green-hover: #086256;
-  --color-green-light: #eaf2ed;
-  --color-surface-hover: #f5f8f7;
-  --color-footer-bg: #edf2ef;
-  --color-footer-text: #677b73;
-  --color-admin-bg: #f6f8f7;
-  --color-admin-hover: #0b6355;
-  --color-admin-link: #d6e7e0;
-  --color-input-border: #dce4df;
-  --color-small-brand: #aca900db;
+  --color-text: #263e2b;
+  --color-text-dark: #304435;
+  --color-text-secondary: #52634f;
+  --color-nav-text: #4b6049;
+  --color-green-hover: #34563e;
+  --color-green-light: #e8efe3;
+  --color-surface-hover: #f4f7f1;
+  --color-footer-bg: #e8efe3;
+  --color-footer-text: #53654e;
+  --color-admin-bg: #f5f8f3;
+  --color-admin-hover: #34563e;
+  --color-admin-link: #eaf2e6;
+  --color-input-border: #dce5d9;
+  --color-small-brand: #d59c1d;
 
   /* Status colours */
   --color-success: #137247;
@@ -379,7 +388,7 @@ p {
 }
 
 .google-btn:hover {
-  background: #f5f8f7;
+  background: #f4f7f1;
 }
 
 .btn {
@@ -399,7 +408,7 @@ p {
 }
 
 .btn:hover {
-  background: #086256;
+  background: #34563e;
 }
 
 .btn:disabled {
@@ -413,7 +422,7 @@ p {
 }
 
 .btn.outline:hover {
-  background: #eaf2ed;
+  background: #e8efe3;
 }
 
 .btn.danger {
@@ -483,7 +492,7 @@ p {
 
 
 .brand span {
-  font: 600 28px 'Playfair Display', Georgia, serif;
+  font: 400 28px 'Jost', 'Geist', sans-serif;
   letter-spacing: -0.04em;
 }
 
@@ -576,7 +585,7 @@ p {
 }
 
 .hero h1 {
-  font: 600 clamp(40px, 5vw, 68px) 'Playfair Display', Georgia, serif;
+  font: 400 clamp(40px, 5vw, 68px) 'Jost', 'Geist', sans-serif;
   margin: 15px 0;
 }
 
@@ -661,7 +670,7 @@ p {
   border-radius: 7px;
   padding: 0 10px;
   background: white;
-  color: #243f39;
+  color: #304435;
   min-width: 0;
 }
 
@@ -688,7 +697,7 @@ p {
 }
 
 .section-heading h2 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Jost', 'Geist', sans-serif;
   margin: 8px 0;
 }
 
@@ -780,7 +789,7 @@ p {
 }
 
 .promo h2 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Jost', 'Geist', sans-serif;
 }
 
 .promo .btn {
@@ -811,7 +820,7 @@ p {
 
 .page-heading h1 {
   margin-bottom: 7px;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Jost', 'Geist', sans-serif;
 }
 
 .page-heading p {
@@ -1060,7 +1069,7 @@ p {
   gap: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: #52645e;
+  color: #52634f;
 }
 
 .form-grid .full {
@@ -1072,7 +1081,7 @@ p {
 .form-grid textarea,
 .auth-card input {
   width: 100%;
-  border: 1px solid #dce4df;
+  border: 1px solid #dce5d9;
   border-radius: 8px;
   padding: 12px;
   background: white;
@@ -1293,7 +1302,7 @@ p {
   gap: 24px;
   padding: 36px;
   border-radius: 18px;
-  background: #003e36;
+  background: #3e654a;
   color: #fff;
 }
 
@@ -1306,7 +1315,7 @@ p {
   justify-content: center;
   border-radius: 50%;
   background: #f4f1e8;
-  color: #003e36;
+  color: #3e654a;
   font-size: 30px;
   font-weight: 700;
 }
@@ -1775,7 +1784,7 @@ p {
 
 .auth-card > h1 {
   text-align: center;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Jost', 'Geist', sans-serif;
   margin: 0;
 }
 
@@ -1835,7 +1844,7 @@ p {
 .admin-review-title {
   margin-bottom: var(--space-5);
   margin-top: var(--space-11);
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Jost', 'Geist', sans-serif;
   font-size: 30px;
 }
 
@@ -1955,7 +1964,7 @@ p {
   display: flex;
   min-height: 100vh;
   width: 100%;
-  background: #f6f8f7;
+  background: #f5f8f3;
 }
 
 /* Fixed sidebar */
@@ -2462,7 +2471,7 @@ p {
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: #d6e7e0;
+  color: #eaf2e6;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -2487,7 +2496,7 @@ p {
   gap: 13px;
   border-radius: 8px;
   padding: 13px 14px;
-  color: #d6e7e0;
+  color: #eaf2e6;
   font-size: 13px;
 }
 
@@ -2557,7 +2566,7 @@ p {
 
 .admin-sidebar-nav a.active,
 .admin-sidebar-nav a:hover {
-  background: #0b6355;
+  background: #34563e;
   color: white;
 }
 

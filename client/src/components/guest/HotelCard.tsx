@@ -7,7 +7,7 @@ import {
 import { type Branch } from '../../lib/api';
 import { FavouriteButton } from './FavouriteButton';
 
-// Guest component 2: photographic branch card.
+// Present branch photography and hotel details with navigation to the property.
 export function BranchCard({ branch }: { branch: Branch }) {
   const reviewCount = branch.reviewCount ?? 0;
 
@@ -63,5 +63,4 @@ export function BranchCard({ branch }: { branch: Branch }) {
   );
 }
 
-// Also exported under the component file's name.
 export { BranchCard as HotelCard };

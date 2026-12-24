@@ -1,6 +1,6 @@
 import { type Branch } from '../../lib/api';
 
-// Guest component 6: image gallery, with replaceable image URLs.
+// Combine the branch image with supporting room and pool photography.
 export function HotelGallery({ branch }: { branch: Branch }) {
   return (
     <div className="gallery">
