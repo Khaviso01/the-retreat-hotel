@@ -67,7 +67,7 @@ export function GuestProfileDashboard({
 
         <div className="guest-profile-identity">
           <span className="guest-profile-eyebrow">
-            THE RETREAT ACCOUNT
+            MY ACCOUNT
           </span>
           <h2>{name}</h2>
           <p>{email}</p>

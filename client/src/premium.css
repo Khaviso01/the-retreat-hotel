@@ -510,3 +510,88 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .guest-app .booking-card-actions .btn:hover { background: var(--color-green-light); }
 @media (max-width: 1000px) { .guest-app .booking-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 @media (max-width: 600px) { .guest-app .booking-list { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+
+/* Compact guest identity header, integrated into the page rather than a card. */
+.guest-app .guest-profile-hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 0 26px;
+  background: transparent;
+  color: var(--green);
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+}
+.guest-app .guest-profile-avatar {
+  width: 76px;
+  height: 76px;
+  background: #dfe8da;
+  color: #3e654a;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 500;
+}
+.guest-app .guest-profile-eyebrow {
+  color: #3e654a;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  margin-bottom: 4px;
+}
+.guest-app .guest-profile-identity h2 {
+  color: #263b2b;
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 500;
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+.guest-app .guest-profile-identity p {
+  color: #59645b;
+  font-size: 13px;
+  margin: 0 0 5px;
+}
+.guest-app .guest-profile-role {
+  background: transparent;
+  color: #59645b;
+  padding: 0;
+  border-radius: 0;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .guest-app .guest-profile-hero { gap: 14px; padding: 4px 0 20px; }
+  .guest-app .guest-profile-avatar { width: 58px; height: 58px; font-size: 21px; }
+}
+
+
+/* Shared editorial account forms, scoped to guest settings. */
+.guest-app .guest-account-page { max-width: 680px; padding-block: clamp(28px, 5vw, 56px); }
+.guest-app .guest-account-back { font-family: var(--font-heading); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 24px; }
+.guest-app .guest-account-heading { margin-bottom: 26px; }
+.guest-app .guest-account-heading h1 { font-family: var(--font-heading); font-size: clamp(22px, 3vw, 30px); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.guest-app .guest-account-heading p { font-size: 14px; color: #59645b; }
+.guest-app .guest-account-card { gap: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.guest-app .guest-account-card-heading { gap: 12px; padding: 0 0 16px; border-bottom: 1px solid var(--border); }
+.guest-app .guest-account-card-heading h2 { font-family: var(--font-heading); font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.guest-app .guest-account-icon { width: 38px; height: 38px; border-radius: 6px; background: #e3ece0; color: var(--green); }
+.guest-app .guest-account-field { gap: 7px; font-size: 13px; font-weight: 500; }
+.guest-app .guest-account-field input, .guest-app .guest-account-readonly { min-height: 44px; padding: 10px 12px; border: 1px solid #cdd7cc; border-radius: 4px; font-size: 14px; font-weight: 400; }
+.guest-app .guest-account-readonly { background: #e9eee7; }
+.guest-app .guest-account-field input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.guest-app .guest-account-field input:autofill { box-shadow: 0 0 0 1000px #fff inset; }
+.guest-app .guest-account-field input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #fff inset; -webkit-text-fill-color: #263b2b; }
+.guest-app .guest-password-input { position: relative; display: block; width: 100%; }
+.guest-app .guest-password-input input { padding-right: 48px; }
+.guest-app .guest-password-input button { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 42px; height: 40px; display: grid; place-items: center; background: transparent; border: 0; color: var(--green); cursor: pointer; }
+.guest-app .guest-password-input button:focus-visible { outline: 2px solid var(--green); }
+.guest-app .guest-account-card .password-requirements { margin: 0; padding: 0; box-sizing: border-box; }
+.guest-app .guest-account-card .password-strength { font-size: 12px; }
+.guest-app .guest-account-card .password-requirements li { font-size: 12px; }
+.guest-app .guest-account-security-tip { padding: 12px; gap: 9px; border-radius: 4px; background: #e3ece0; color: #36543d; }
+.guest-app .guest-account-security-tip svg { flex-shrink: 0; }
+.guest-app .guest-account-card .btn { font-family: var(--font-heading); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border-radius: 0; min-height: 42px; padding: 10px 18px; }
+@media (max-width: 480px) { .guest-app .guest-account-card .password-requirements ul { grid-template-columns: 1fr; } .guest-app .guest-account-card .btn { width: 100%; } }

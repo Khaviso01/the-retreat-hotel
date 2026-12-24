@@ -20,7 +20,7 @@ export default function GuestSecurity() {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [showPasswords, setShowPasswords] = useState(false);
+  const [visiblePasswords, setVisiblePasswords] = useState({ current: false, new: false, confirm: false });
   const [saving, setSaving] = useState(false);
   const [currentPasswordError, setCurrentPasswordError] = useState('');
   const [newPasswordError, setNewPasswordError] = useState('');
@@ -121,8 +121,9 @@ export default function GuestSecurity() {
 
         <label className="guest-account-field">
           Current Password
-          <input
-            type={showPasswords ? 'text' : 'password'}
+          <span className="guest-password-input">
+            <input
+            type={visiblePasswords.current ? 'text' : 'password'}
             value={currentPassword}
             onChange={(e) => {
               setCurrentPassword(e.target.value);
@@ -131,6 +132,10 @@ export default function GuestSecurity() {
             autoComplete="current-password"
             required
           />
+            <button type="button" aria-label={visiblePasswords.current ? 'Hide current password' : 'Show current password'} aria-pressed={visiblePasswords.current} onClick={() => setVisiblePasswords((previous) => ({ ...previous, current: !previous.current }))}>
+              {visiblePasswords.current ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </span>
           {currentPasswordError && (
             <span className="password-field-error" role="alert">
               {currentPasswordError}
@@ -140,8 +145,9 @@ export default function GuestSecurity() {
 
         <label className="guest-account-field">
           New Password
-          <input
-            type={showPasswords ? 'text' : 'password'}
+          <span className="guest-password-input">
+            <input
+            type={visiblePasswords.new ? 'text' : 'password'}
             value={newPassword}
             onChange={(e) => {
               setNewPassword(e.target.value);
@@ -151,6 +157,10 @@ export default function GuestSecurity() {
             minLength={8}
             required
           />
+            <button type="button" aria-label={visiblePasswords.new ? 'Hide new password' : 'Show new password'} aria-pressed={visiblePasswords.new} onClick={() => setVisiblePasswords((previous) => ({ ...previous, new: !previous.new }))}>
+              {visiblePasswords.new ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </span>
         </label>
 
         <PasswordRequirements password={newPassword} />
@@ -163,8 +173,9 @@ export default function GuestSecurity() {
 
         <label className="guest-account-field">
           Confirm New Password
-          <input
-            type={showPasswords ? 'text' : 'password'}
+          <span className="guest-password-input">
+            <input
+            type={visiblePasswords.confirm ? 'text' : 'password'}
             value={confirmPassword}
             onChange={(e) => {
               setConfirmPassword(e.target.value);
@@ -174,6 +185,10 @@ export default function GuestSecurity() {
             minLength={8}
             required
           />
+            <button type="button" aria-label={visiblePasswords.confirm ? 'Hide confirmation password' : 'Show confirmation password'} aria-pressed={visiblePasswords.confirm} onClick={() => setVisiblePasswords((previous) => ({ ...previous, confirm: !previous.confirm }))}>
+              {visiblePasswords.confirm ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </span>
           {confirmPasswordError && (
             <span className="password-field-error" role="alert">
               {confirmPasswordError}
@@ -181,15 +196,6 @@ export default function GuestSecurity() {
           )}
         </label>
 
-        <button
-          type="button"
-          className="guest-account-toggle"
-          onClick={() => setShowPasswords((value) => !value)}
-          aria-pressed={showPasswords}
-        >
-          {showPasswords ? <EyeOff size={18} /> : <Eye size={18} />}
-          {showPasswords ? 'Hide passwords' : 'Show passwords'}
-        </button>
 
         <div className="guest-account-security-tip">
           <ShieldCheck size={19} />
