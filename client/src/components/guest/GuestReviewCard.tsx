@@ -26,6 +26,7 @@ export function GuestReviewCard({ review }: { review: Review }) {
         <span className="guest-review-avatar" aria-hidden="true">{initials}</span>
         <div className="guest-review-meta">
           <strong>{name}</strong>
+          {review.verifiedStay && <span>Verified stay</span>}
           {review.branch?.name && <span>{review.branch.name}</span>}
           {date && !Number.isNaN(date.getTime()) && (
             <time dateTime={date.toISOString()}>{date.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' })}</time>

@@ -931,3 +931,10 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 /* Crop transparent logo padding without changing the original brand asset. */
 .footer .footer-logo { display: block; position: relative; width: 200px; max-width: 100%; aspect-ratio: 474 / 214; overflow: hidden; margin: 0 0 16px; }
 .footer .footer-logo img { position: absolute; width: 105.49%; max-width: none; height: auto; left: -2.74%; top: -54.67%; display: block; }
+
+/* Review controls for completed stays. */
+.stay-review-form { display: grid; gap: 16px; margin-top: 24px; scroll-margin-top: 100px; }
+.stay-review-form label { display: grid; gap: 8px; }
+.stay-review-stars { display: flex; gap: 8px; }
+.stay-review-stars button { background: none; border: 0; color: #926700; cursor: pointer; padding: 5px; }
+.stay-review-stars button:focus-visible { outline: 2px solid currentColor; }

@@ -3,6 +3,7 @@ import { Router, type Request, type Response, type NextFunction } from 'express'
 import { randomUUID } from 'node:crypto';
 import { z, ZodError } from 'zod';
 import { BookingStatus, PaymentStatus, Prisma } from '@prisma/client';
+import { completedStay } from '../services/reviewEligibility.js';
 import { prisma } from '../services/prisma.js';
 import { requireAuth, type AuthRequest } from '../middleware/auth.js';
 
@@ -51,9 +52,13 @@ function formatBooking(booking: {
   paymentReference: string | null;
   paidAt: Date | null;
   createdAt: Date;
+  review?: { id: string } | null;
 }) {
   return {
     id: booking.id,
+    stayCompleted: completedStay(booking),
+    canReview: completedStay(booking) && booking.review === null,
+    reviewed: Boolean(booking.review),
     userId: booking.userId,
     roomId: booking.roomId,
     checkIn: booking.checkIn.toISOString().slice(0, 10),
@@ -269,6 +274,7 @@ router.get(
   requireAuth,
   asyncRoute(async (req, res) => {
     const bookings = await prisma.booking.findMany({
+      include: { review: { select: { id: true } } },
       where:
         req.auth!.role === 'admin'
           ? {}
@@ -288,6 +294,7 @@ router.get(
   requireAuth,
   asyncRoute(async (req, res) => {
     const booking = await prisma.booking.findFirst({
+      include: { review: { select: { id: true } } },
       where: {
         id: String(req.params.id),
         ...(req.auth!.role !== 'admin' && {

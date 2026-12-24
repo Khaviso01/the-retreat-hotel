@@ -30,6 +30,7 @@ import { BookingForm } from '../components/guest/BookingForm';
 import { BookingSummary } from '../components/guest/BookingSummary';
 import { BookingCard } from '../components/guest/BookingCard';
 import { NotificationCard } from '../components/guest/NotificationCard';
+import { StayReviewForm } from '../components/guest/StayReviewForm';
 import { GuestReviewCard } from '../components/guest/GuestReviewCard';
 import { GuestProfileDashboard } from '../components/guest/GuestProfileDashboard';
 import '../styles.css';
@@ -622,7 +623,9 @@ export function BookingDetails() {
                 Guests: <strong>{b.guests}</strong>
               </p>
               <h3>Total: {money(b.total)}</h3>
-              {b.status !== 'cancelled' && (
+              {b.canReview && <StayReviewForm bookingId={b.id} onSubmitted={reload} />}
+              {b.reviewed && <p className="muted">Review submitted. Thank you for your feedback.</p>}
+              {b.status !== 'cancelled' && !b.stayCompleted && (
                 <button
                   className="btn danger"
                   onClick={() =>
@@ -1026,85 +1029,17 @@ export function AuthSuccess({ signedOut = false }: { signedOut?: boolean }) {
   );
 }
 
-// Guest Reviews component allows users to submit reviews for hotels and displays a list of existing reviews.
+// Display public guest feedback; new reviews originate from eligible bookings.
 export function Reviews() {
-  const { data, reload } = useData<Review[]>('/reviews');
-  const { user, toast } = useApp();
-  const { data: branches } = useData<Branch[]>('/branches');
-
-  // State variables to manage the selected branch, rating, and review text for submitting a new review
-  const [branchId, setBranchId] = useState('cape-town');
-  const [rating, setRating] = useState(5);
-  const [text, setText] = useState('');
-
+  const { data } = useData<Review[]>('/reviews');
   return (
     <Wrap>
       <main className="container section guest-account-page">
         <BackToProfile />
-        <PageTitle title="Guest Reviews" subtitle="Share your experience" />
-        <div className="panel">
-          <h2>Write a Review</h2>
-          <form
-            className="form-grid"
-            onSubmit={async (e) => {
-              e.preventDefault();
-              if (!user) {
-                toast('Sign in to write a review.');
-                return;
-              }
-              try {
-                await send('/reviews', 'POST', { branchId, rating, text });
-                toast('Review submitted!');
-                setText('');
-                await reload();
-              } catch (e) {
-                toast((e as Error).message);
-              }
-            }}
-          >
-            <label>
-              Hotel
-              <select
-                value={branchId}
-                onChange={(e) => setBranchId(e.target.value)}
-              >
-                {branches?.map((b) => (
-                  <option value={b.id} key={b.id}>
-                    {b.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Rating
-              <select
-                value={rating}
-                onChange={(e) => setRating(Number(e.target.value))}
-              >
-                {[5, 4, 3, 2, 1].map((n) => (
-                  <option key={n} value={n}>
-                    {n} stars
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="full">
-              Your Review
-              <textarea
-                minLength={5}
-                required
-                rows={4}
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-              />
-            </label>
-            <button className="btn">Submit Review</button>
-          </form>
-        </div>
+        <PageTitle title="Guest Reviews" subtitle="Experiences shared by our guests" />
+        <p>Completed your stay? <Link to="/bookings">Leave a review from your booking history.</Link></p>
         <div className="review-list">
-          {data?.map((r) => (
-            <GuestReviewCard key={r.id} review={r} />
-          ))}
+          {data?.map((r) => <GuestReviewCard key={r.id} review={r} />)}
         </div>
       </main>
     </Wrap>

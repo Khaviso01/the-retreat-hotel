@@ -3,6 +3,7 @@ import {
   type Response,
   type NextFunction
 } from 'express';
+import { reviewCutoff } from '../services/reviewEligibility.js';
 import { prisma } from '../services/prisma.js';
 import {
   requireAuth,
@@ -50,6 +51,15 @@ router.get(
   '/',
   requireAuth,
   asyncRoute(async (req, res) => {
+    // Generate one persistent reminder per eligible reservation when notifications are fetched.
+    const eligible = await prisma.booking.findMany({
+      where: { userId: req.auth!.sub, status: 'CONFIRMED', paymentStatus: 'SUCCESS', checkOut: { lt: reviewCutoff() }, review: null },
+      select: { id: true }
+    });
+    if (eligible.length) await prisma.notification.createMany({
+      data: eligible.map(booking => ({ id: `stay-review-${booking.id}`, userId: req.auth!.sub, title: 'How was your stay?', message: 'Share your experience from your booking history.' })),
+      skipDuplicates: true
+    });
     const notifications = await prisma.notification.findMany({
       where: {
         userId: req.auth!.sub

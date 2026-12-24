@@ -95,6 +95,7 @@ model Booking {
   status           BookingStatus @default(PENDING)
   paymentStatus    PaymentStatus @default(PENDING)
   paymentReference String?       @unique
+  review           Review?
   paidAt           DateTime?
   createdAt        DateTime      @default(now())
 }
@@ -102,6 +103,8 @@ model Booking {
 
 // Guest feedback associated with a hotel branch.
 model Review {
+  bookingId String? @unique
+  booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
   id        String   @id @default(cuid())
   userId    String
   branchId  String

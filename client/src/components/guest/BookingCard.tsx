@@ -17,7 +17,9 @@ export function BookingCard({ booking, room }: { booking: Booking; room?: Room }
         </p>
         <div className="booking-card-total"><span>Total</span><strong>{money(booking.total)}</strong></div>
         <div className="booking-card-actions">
-        <Status value={booking.status} />
+        {booking.stayCompleted ? <span>Stay completed</span> : <Status value={booking.status} />}
+        {booking.reviewed && <span className="muted">Review submitted</span>}
+        {booking.canReview && <Link className="btn small" to={'/bookings/' + booking.id + '#review'}>Leave a Review</Link>}
         <Link className="btn outline small" to={'/bookings/' + booking.id}>
           View Details
         </Link>

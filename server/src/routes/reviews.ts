@@ -5,6 +5,8 @@ import {
 } from 'express';
 
 import { z, ZodError } from 'zod';
+import { Prisma } from '@prisma/client';
+import { completedStay } from '../services/reviewEligibility.js';
 import { prisma } from '../services/prisma.js';
 import {
   requireAuth,
@@ -16,9 +18,9 @@ const router = Router();
 
 // Define validation rules for submitting reviews.
 const reviewSchema = z.object({
-  branchId: z.string().trim().min(1),
+  bookingId: z.string().trim().min(1),
   rating: z.number().int().min(1).max(5),
-  text: z.string().trim().min(5)
+  text: z.string().trim().min(5).max(2000)
 });
 
 // Handle asynchronous routes safely.
@@ -39,6 +41,7 @@ function asyncRoute(
 function formatReview(review: {
   id: string;
   userId: string;
+  bookingId?: string | null;
   branchId: string;
   rating: number;
   text: string;
@@ -53,6 +56,7 @@ function formatReview(review: {
   return {
     id: review.id,
     userId: review.userId,
+    verifiedStay: Boolean(review.bookingId),
     branchId: review.branchId,
     rating: review.rating,
     text: review.text,
@@ -101,25 +105,25 @@ router.post(
     // Validate the review submitted by the user.
     const values = reviewSchema.parse(req.body);
 
-    // Verify that the hotel branch exists.
-    const branch = await prisma.branch.findUnique({
-      where: {
-        id: values.branchId
-      }
+    // Derive the hotel from an owned, completed reservation rather than trusting a client-supplied branch.
+    const booking = await prisma.booking.findFirst({
+      where: { id: values.bookingId, userId: req.auth!.sub },
+      include: { room: true, review: true }
     });
-
-    if (!branch) {
-      res.status(404).json({
-        error: 'Hotel branch not found.'
-      });
+    if (!booking || !completedStay(booking)) {
+      res.status(403).json({ error: 'Only completed, paid and confirmed stays can be reviewed.' });
       return;
     }
-
-    // Create the review in PostgreSQL.
+    if (booking.review) {
+      res.status(409).json({ error: 'You have already reviewed this stay.' });
+      return;
+    }
+    // The unique booking relation also prevents duplicate submissions from concurrent requests.
     const review = await prisma.review.create({
       data: {
+        bookingId: booking.id,
         userId: req.auth!.sub,
-        branchId: values.branchId,
+        branchId: booking.room.branchId,
         rating: values.rating,
         text: values.text
       }
@@ -145,6 +149,10 @@ router.use(
       return;
     }
 
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+      res.status(409).json({ error: 'You have already reviewed this stay.' });
+      return;
+    }
     console.error('Reviews API error:', error);
 
     res.status(500).json({
