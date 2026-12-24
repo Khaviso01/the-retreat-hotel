@@ -354,7 +354,7 @@ export function HotelDetails() {
                         target="_blank"
                         rel="noreferrer"
                       >
-                        Get Directions ↗
+                        Get Directions
                       </a>
                     </p>
                   </div>
