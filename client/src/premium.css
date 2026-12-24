@@ -855,3 +855,5 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .admin-main .stats-grid .stat strong { font-size: 23px; line-height: 1.2; align-self: start; }
 @media (max-width: 1100px) { .admin-main .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .admin-main .stats-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.protected-account { color: #3c604a; font-size: 0.875rem; font-weight: 500; }

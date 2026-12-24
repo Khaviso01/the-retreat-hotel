@@ -238,25 +238,14 @@ router.patch(
       return;
     }
 
-    // Prevent removing the final administrator.
-    if (
-      existing.role === Role.ADMIN &&
-      role === 'GUEST'
-    ) {
-      const adminCount = await prisma.user.count({
-        where: { role: Role.ADMIN }
-      });
-
-      if (adminCount <= 1) {
-        res.status(409).json({
-          error: 'You cannot remove the last administrator.'
-        });
-        return;
-      }
+    // Administrator roles are immutable through user management.
+    if (existing.role === Role.ADMIN) {
+      res.status(403).json({ error: 'Administrator roles are protected.' });
+      return;
     }
 
     const updated = await prisma.user.update({
-      where: { id: userId },
+      where: { id: userId, role: Role.GUEST },
       data: { role: role as Role },
       select: {
         id: true,
@@ -294,6 +283,11 @@ router.delete(
       return;
     }
 
+    if (user.role === Role.ADMIN) {
+      res.status(403).json({ error: 'Administrator accounts cannot be removed.' });
+      return;
+    }
+
     // Prevent an administrator from deleting their own account.
     if (req.auth?.sub === userId) {
       res.status(403).json({
@@ -314,20 +308,6 @@ router.delete(
       return;
     }
 
-    // Prevent removing the last administrator.
-    if (user.role === Role.ADMIN) {
-      const adminCount = await prisma.user.count({
-        where: { role: Role.ADMIN }
-      });
-
-      if (adminCount <= 1) {
-        res.status(409).json({
-          error: 'You cannot remove the last administrator.'
-        });
-        return;
-      }
-    }
-
     // Remove related records and the user in one transaction.
     await prisma.$transaction(async tx => {
       await tx.review.deleteMany({
@@ -339,7 +319,7 @@ router.delete(
       });
 
       await tx.user.delete({
-        where: { id: userId }
+        where: { id: userId, role: Role.GUEST }
       });
     });
 

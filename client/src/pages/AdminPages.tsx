@@ -435,7 +435,7 @@ export function AdminUsers() {
     user: User,
     role: 'GUEST' | 'ADMIN'
   ) => {
-    if (user.role.toUpperCase() === role) return;
+    if (user.role.toUpperCase() === 'ADMIN' || user.role.toUpperCase() === role) return;
 
     confirm(
       `Change ${user.name}'s role to ${role}?`,
@@ -462,6 +462,7 @@ export function AdminUsers() {
 
   // Remove a user after confirmation.
   const handleDeleteUser = (user: User) => {
+    if (user.role.toUpperCase() === 'ADMIN') return;
     confirm(
       `Are you sure you want to remove ${user.name}? This action cannot be undone.`,
       async () => {
@@ -632,6 +633,7 @@ export function AdminUsers() {
                     <td>{user.email}</td>
                     <td>{user.role}</td>
                     <td>
+                      {user.role.toUpperCase() === 'ADMIN' ? <span>Admin</span> : (
                       <select
                         aria-label={`Role for ${user.name}`}
                         value={user.role.toUpperCase()}
@@ -650,8 +652,10 @@ export function AdminUsers() {
                           Admin
                         </option>
                       </select>
+                      )}
                     </td>
                     <td>
+                      {user.role.toUpperCase() === 'ADMIN' ? <span className="protected-account">Protected</span> : (
                       <button
                         type="button"
                         className="btn-delete-user"
@@ -662,6 +666,7 @@ export function AdminUsers() {
                         <Trash2 size={17} />
                         Remove
                       </button>
+                      )}
                     </td>
                   </tr>
                 ))}
