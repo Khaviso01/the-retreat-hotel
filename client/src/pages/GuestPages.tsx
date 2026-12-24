@@ -547,56 +547,31 @@ export function Confirmation() {
   const confirmed = booking.status === 'confirmed';
   const cancelled = booking.status === 'cancelled';
 
+  const successful = paid && confirmed && !cancelled;
   return (
     <Wrap>
-      <main className="container section">
-        <div
-          className="panel"
-          style={{
-            maxWidth: 650,
-            margin: '40px auto',
-            padding: 32,
-            textAlign: 'center',
-          }}
-        >
-          <h1>
-            {cancelled
-              ? 'Booking Cancelled'
-              : paid && confirmed
-                ? 'Booking Confirmed!'
-                : 'Booking Pending'}
-          </h1>
-
-          <p className="muted">
-            {cancelled
-              ? 'This reservation has been cancelled.'
-              : paid && confirmed
-                ? 'Your payment was successful and your reservation is confirmed.'
-                : 'Your reservation is awaiting payment or confirmation.'}
-          </p>
-
-          <div style={{ margin: '28px 0', textAlign: 'left' }}>
-            <p><strong>Booking Reference:</strong> {booking.id}</p>
-            <p><strong>Check-in:</strong> {booking.checkIn}</p>
-            <p><strong>Check-out:</strong> {booking.checkOut}</p>
-            <p><strong>Guests:</strong> {booking.guests}</p>
-            <p><strong>Total:</strong> R{booking.total.toLocaleString()}</p>
-            <p>
-              <strong>Booking Status:</strong>{' '}
-              {booking.status.toUpperCase()}
-            </p>
-            <p>
-              <strong>Payment Status:</strong>{' '}
-              {(booking.paymentStatus || 'pending').toUpperCase()}
-            </p>
+      <main className="container section payment-result">
+        <div className="payment-result-content">
+          <header className="payment-result-heading">
+            {successful && <CheckCircle size={48} strokeWidth={1.5} aria-hidden="true" />}
+            <h1>{cancelled ? 'Booking Cancelled' : successful ? 'Booking Confirmed!' : 'Booking Pending'}</h1>
+            <p>{cancelled ? 'This reservation has been cancelled.' : successful ? 'Your payment was successful and your reservation is confirmed.' : 'Your reservation is awaiting payment or confirmation.'}</p>
+          </header>
+          <dl className="payment-result-summary">
+            <div><dt>Booking reference</dt><dd>{booking.id}</dd></div>
+            <div><dt>Check-in</dt><dd>{booking.checkIn}</dd></div>
+            <div><dt>Check-out</dt><dd>{booking.checkOut}</dd></div>
+            <div><dt>Guests</dt><dd>{booking.guests}</dd></div>
+            {!successful && <>
+              <div><dt>Booking status</dt><dd>{booking.status.toUpperCase()}</dd></div>
+              <div><dt>Payment status</dt><dd>{(booking.paymentStatus || 'pending').toUpperCase()}</dd></div>
+            </>}
+            <div className="payment-result-total"><dt>{successful ? 'Total paid' : 'Total'}</dt><dd>{money(booking.total)}</dd></div>
+          </dl>
+          <div className="payment-result-actions">
+            <button className="btn" onClick={() => navigate('/bookings')}>View My Bookings</button>
+            <Link to="/" className="payment-result-home">Back to Home</Link>
           </div>
-
-          <button
-            className="btn"
-            onClick={() => navigate('/bookings')}
-          >
-            View My Bookings
-          </button>
         </div>
       </main>
     </Wrap>

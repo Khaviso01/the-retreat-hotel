@@ -475,3 +475,22 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .guest-app .booking-detail-body h3 { font-family: var(--font-heading); font-size: 16px; font-weight: 600; margin: 16px 0; padding-top: 12px; border-top: 1px solid var(--border); }
 .guest-app .booking-detail-body .btn.danger { background: transparent; color: #b83239; border: 1px solid #b83239; border-radius: 0; padding: 8px 12px; min-height: 36px; font-size: 12px; }
 .guest-app .booking-detail-body .btn.danger:hover { background: #fff0f0; color: #9f2930; }
+
+
+/* Compact payment receipt; success styling is shown only after verified confirmation. */
+.payment-result { padding-block: clamp(40px, 7vw, 88px); }
+.payment-result-content { max-width: 540px; margin-inline: auto; }
+.payment-result-heading { text-align: center; margin-bottom: 30px; }
+.payment-result-heading > svg { color: #3e654a; margin: 0 auto 16px; display: block; }
+.payment-result-heading h1 { font-family: Jost, sans-serif; font-size: clamp(23px, 3vw, 30px); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+.payment-result-heading p { font-size: 14px; line-height: 1.6; color: #626b63; margin: 0; }
+.payment-result-summary { margin: 0; border-block: 1px solid #d9dfd6; }
+.payment-result-summary > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 13px 0; font-size: 14px; }
+.payment-result-summary dt { color: #626b63; }
+.payment-result-summary dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.payment-result-summary .payment-result-total { border-top: 1px solid #d9dfd6; padding-block: 18px; font-size: 19px; }
+.payment-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+.payment-result-actions .btn, .payment-result-home { font-family: Jost, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; border-radius: 0; padding: 12px 20px; min-height: 42px; }
+.payment-result-home { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #3e654a; color: #3e654a; text-decoration: none; }
+.payment-result-home:hover { background: #e8eee5; }
+@media (max-width: 480px) { .payment-result-actions > * { width: 100%; } }
