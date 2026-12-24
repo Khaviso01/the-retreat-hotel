@@ -13,7 +13,6 @@ import {
   Dumbbell,
   Bell,
   CheckCircle,
-  ChevronRight,
   Star,
   Building2
 } from 'lucide-react';
@@ -266,7 +265,7 @@ export function BranchCard({ branch }: { branch: Branch }) {
         </p>
 
         <Link className="btn small" to={'/branches/' + branch.id}>
-          Explore Hotel <ChevronRight size={16} />
+          Explore Hotel
         </Link>
       </div>
     </article>
@@ -531,7 +530,7 @@ export function ProfileLinks() {
             <span>{label}</span>
           </span>
 
-          <ChevronRight size={20} />
+
         </Link>
       ))}
     </div>

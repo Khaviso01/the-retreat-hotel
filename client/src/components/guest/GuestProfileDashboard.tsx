@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   Bell,
   CalendarDays,
-  ChevronRight,
   Heart,
   LockKeyhole,
   LogOut,
@@ -99,10 +98,7 @@ export function GuestProfileDashboard({
                 <p>{description}</p>
               </div>
 
-              <ChevronRight
-                size={19}
-                className="guest-profile-card-arrow"
-              />
+
             </Link>
           ))}
         </div>
@@ -124,7 +120,7 @@ export function GuestProfileDashboard({
               <strong>Personal Information</strong>
               <small>View and update your details</small>
             </span>
-            <ChevronRight size={19} />
+
           </Link>
 
           <Link to="/profile/security" className="guest-profile-setting">
@@ -135,7 +131,7 @@ export function GuestProfileDashboard({
               <strong>Password & Security</strong>
               <small>Manage your account security</small>
             </span>
-            <ChevronRight size={19} />
+
           </Link>
 
           <button
@@ -150,7 +146,7 @@ export function GuestProfileDashboard({
               <strong>Sign Out</strong>
               <small>Securely leave your account</small>
             </span>
-            <ChevronRight size={19} />
+
           </button>
         </div>
       </section>

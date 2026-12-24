@@ -99,7 +99,7 @@ export function AdminDashboard() {
           ))}
 
           <Link to="/admin/bookings">
-            View All Bookings →
+            View All Bookings
           </Link>
         </div>
       </div>

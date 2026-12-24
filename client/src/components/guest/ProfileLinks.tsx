@@ -4,7 +4,6 @@ import {
   Building2,
   Bell,
   Heart,
-  ChevronRight,
 } from 'lucide-react';
 
 // Link guests to bookings, favourites, notifications, and hotel branches.
@@ -41,7 +40,7 @@ export function ProfileLinks() {
             <span>{label}</span>
           </span>
 
-          <ChevronRight size={20} />
+
         </Link>
       ))}
     </div>

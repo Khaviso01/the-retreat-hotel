@@ -92,7 +92,7 @@ export function Home() {
           <div>
             <h2>Our beautiful branches</h2>
           </div>
-          <Link to="/branches">View all branches →</Link>
+          <Link to="/branches">View all branches</Link>
         </div>
         <div className="branch-grid">
           {branches?.map((b) => (
@@ -116,7 +116,7 @@ export function Home() {
             <h2>What Our Guests Say</h2>
           </div>
 
-          <Link to="/reviews">View all reviews →</Link>
+          <Link to="/reviews">View all reviews</Link>
         </div>
 
         {reviewsError ? (

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
   MapPin,
-  ChevronRight,
   Star,
 } from 'lucide-react';
 import { type Branch } from '../../lib/api';
@@ -58,7 +57,7 @@ export function BranchCard({ branch }: { branch: Branch }) {
         {branch.description && <p className="branch-description">{branch.description}</p>}
 
         <Link className="btn small" to={'/branches/' + branch.id}>
-          Explore Hotel <ChevronRight size={16} />
+          Explore Hotel
         </Link>
       </div>
     </article>

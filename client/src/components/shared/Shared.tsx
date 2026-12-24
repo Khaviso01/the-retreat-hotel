@@ -17,7 +17,6 @@ import {
   ShieldCheck,
   UserRound,
   LogIn,
-  ChevronRight,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import RetreatLogo from '../../../assets/the-retreat-logo.png';
@@ -144,11 +143,7 @@ export function AdminSidebar() {
               <span>Administrator</span>
             </div>
 
-            {/* Arrow */}
-            <ChevronRight
-              size={18}
-              className="admin-profile-arrow"
-            />
+
           </NavLink>
 
 
