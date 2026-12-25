@@ -204,7 +204,7 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .guest-nav .nav-links { display: flex; gap: clamp(16px, 2vw, 30px); }
 .guest-nav .nav-links a { font-family: var(--font-heading); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); text-decoration: none; }
 .guest-nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-.guest-nav .guest-profile-button { font-family: var(--font-heading); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; padding-inline: 24px; }
+.guest-nav .guest-profile-button { font-family: var(--font-heading); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; padding-inline: 24px; border-radius: 0; }
 /* Equal outer columns keep navigation centred regardless of logo or button width. */
 @media (min-width: 1001px) {
   .guest-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
