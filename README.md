@@ -10,7 +10,7 @@ The Retreat Hotels & Suites is a responsive hotel reservation platform built wit
 
 ## Preview
 
-![The Retreat application](client/assets/the-retreat-preview.png)
+<img src="./client/assets/the-retreat-preview.png" width="700">
 
 
 ## Tech stack
