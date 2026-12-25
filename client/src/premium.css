@@ -939,15 +939,15 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .stay-review-stars button { background: none; border: 0; color: #926700; cursor: pointer; padding: 5px; }
 .stay-review-stars button:focus-visible { outline: 2px solid currentColor; }
 
-/* Compact home search controls while retaining every existing filter. */
+/* Compact home search controls with essential filters. */
 .guest-app .home-search { padding: 20px 24px; }
 .guest-app .home-search h2 { font-size: clamp(19px, 2.2vw, 25px); margin-bottom: 16px; }
-.guest-app .home-search .search-widget { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 14px; }
+.guest-app .home-search .search-widget { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 14px; }
 .guest-app .home-search .search-widget label > span { font-size: 12px; margin-bottom: 5px; }
 .guest-app .home-search .search-widget :is(input, select) { height: 44px; font-size: 14px; padding: 0 10px; }
 .guest-app .home-search .search-widget .btn { height: 44px; min-height: 44px; padding: 0 14px; font-size: 14px; grid-column: auto; }
 @media (min-width: 901px) {
-  .guest-app .home-search .search-widget .btn { grid-column: span 3; justify-self: start; width: min(100%, 220px); }
+  .guest-app .home-search .search-widget .btn { grid-column: auto; justify-self: stretch; width: 100%; }
 }
 @media (max-width: 900px) {
   .guest-app .home-search .search-widget { grid-template-columns: repeat(2, minmax(0, 1fr)); }
