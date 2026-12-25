@@ -1,5 +1,9 @@
 # Dependencies
 node_modules/
+dist/
+.env
+.env.local
+*.tsbuildinfo
 
 # Environment variables
 .env
