@@ -99,7 +99,7 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 /* Administration uses the same brand with a more compact, functional hierarchy. */
 .admin-layout { background: var(--color-admin-bg); }
 .admin-sidebar { background: var(--green); padding: 24px 16px 18px; }
-.admin-sidebar .brand img { width: 148px; max-height: 72px; object-fit: contain; margin-inline: auto; }
+.admin-sidebar .brand img { width: 148px; max-height: 120px; object-fit: contain; margin-inline: auto; }
 .admin-sidebar-nav { gap: 3px; }
 .admin-sidebar-nav a { font-family: var(--font-heading); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; min-height: 44px; font-size: 12px; padding: 11px 13px; border-radius: 7px; }
 .admin-sidebar-nav a.active { background: var(--color-admin-hover); font-weight: 600; }
