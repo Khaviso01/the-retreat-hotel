@@ -929,7 +929,7 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 480px) { .stay-feature-grid { grid-template-columns: 1fr; margin-top: 28px; } .stay-feature { min-height: 130px; } }
 
 /* Crop transparent logo padding without changing the original brand asset. */
-.footer .footer-logo { display: block; position: relative; width: 200px; max-width: 100%; aspect-ratio: 474 / 214; overflow: hidden; margin: 0 0 16px; }
+.footer .footer-logo { display: block; position: relative; width: 200px; max-width: 100%; aspect-ratio: 474 / 214; margin: 0 0 16px; }
 .footer .footer-logo img { position: absolute; width: 105.49%; max-width: none; height: auto; left: -2.74%; top: -54.67%; display: block; }
 
 /* Review controls for completed stays. */
