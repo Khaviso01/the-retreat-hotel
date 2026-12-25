@@ -18,7 +18,7 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .guest-app h3 { letter-spacing: .015em; }
 .guest-nav { height: var(--nav-height); padding-inline: max(32px, calc((100vw - var(--container-width))/2)); border-bottom: 1px solid var(--border); box-shadow: none; }
 .guest-nav .brand { flex-shrink: 0; }
-.guest-nav .brand img { width: 132px; max-height: 58px; object-fit: contain; }
+.guest-nav .brand img { width: 132px; max-height: 74px; object-fit: contain; }
 .nav-links { gap: clamp(12px, 2vw, 32px); }
 .nav-links a { font-size: 13px; gap: 7px; min-height: 44px; position: relative; }
 .btn { min-height: 44px; border-radius: 8px; font-weight: 600; letter-spacing: -.01em; transition: background .18s, transform .18s; }
