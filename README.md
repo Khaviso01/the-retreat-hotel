@@ -8,9 +8,9 @@ The Retreat Hotels & Suites is a responsive hotel reservation platform built wit
 [API Health Check](https://the-retreat-api.onrender.com/api/health)
 [Figma Link](https://www.figma.com/design/F76QmhFfZonfau6p8aip3Z/Hotel-App?node-id=0-1&m=dev&t=HL4dWCmX6SosiiwV-1)
 
-## Preview
+## Application Preview
 
-<img src="./client/assets/the-retreat-preview.png" width="700">
+![The Retreat Application Preview](./client/assets/the-retreat-preview.png)
 
 
 ## Tech stack
